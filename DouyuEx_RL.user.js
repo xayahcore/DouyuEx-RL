@@ -18123,7 +18123,11 @@ function initPkg_Refresh_BarrageFrame_Set() {
 
 let video_num = 0;
 
+let current_video_status = false;
+
 function initPkg_Refresh_Video() {
+    const saved = Refresh_readSave();
+    current_video_status = !!(saved.video && true == saved.video.status);
     let timer = setInterval(() => {
         const controlbar = getValidDom([ ".right-e7ea5d", ".right-17e251" ]);
         if (controlbar) clearInterval(timer), initPkg_Refresh_Video_Dom(), initPkg_Refresh_Video_Func(), 
@@ -18160,8 +18164,15 @@ function initPkg_Refresh_Video_Func() {
         if (document.querySelector(".shrink__Sd0uK")) chatPanel_isHidden = true;
         const dom_player_toolbar = document.getElementById("js-player-toolbar");
         if (dom_player_toolbar) dom_player_toolbar.style = video_fullPage ? "z-index:20" : "z-index:30"; else if ("function" === typeof ExGuard_warn) ExGuard_warn("简洁模式", "播放器工具条不存在，本次跳过 z-index 调整");
+        if (current_video_status) {
+            const dom_gift_row = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
+            if (dom_gift_row && "hidden" !== dom_gift_row.style.visibility) dom_gift_row.style.visibility = "hidden";
+        }
         const dom_casebar = document.getElementsByClassName("case__f4yex")[0];
-        if (dom_casebar) dom_casebar.style = (video_fullScreen || video_fullPage && chatPanel_isHidden) && refresh_Video_getStatus() ? "bottom: -84px;" : "bottom: 0;";
+        if (dom_casebar) {
+            const needHideCasebar = (video_fullScreen || video_fullPage && chatPanel_isHidden) && refresh_Video_getStatus();
+            if (needHideCasebar) dom_casebar.style.bottom = "-84px"; else dom_casebar.style.removeProperty("bottom");
+        }
         const isBeta = !!document.getElementsByClassName("live-next-body")[0];
         if (isBeta && dom_player_toolbar && dom_player_toolbar.parentElement) dom_player_toolbar.parentElement.style = "z-index:20";
     }
@@ -18211,20 +18222,17 @@ function initPkg_Refresh_Video_Func() {
     function toggleRefreshVideo() {
         let dom_toolbar = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
         let dom_video = getValidDom([ ".layout-Player-video", ".stream__T55I3" ]);
-        let dom_refresh = document.getElementById("refresh-video");
         let dom_refresh3 = document.getElementById("refresh-video3");
-        if (!dom_toolbar || !dom_video || !dom_refresh) return;
-        if ("hidden" == dom_toolbar.style.visibility) {
+        if (!dom_toolbar || !dom_video) return;
+        const willHide = !current_video_status;
+        if (current_video_status = willHide, !willHide) {
             if (dom_toolbar.style.visibility = "visible", "function" === typeof ExPanel_onGiftBarShow) ExPanel_onGiftBarShow();
             if (dom_video.style = "", dom_refresh3) dom_refresh3.style.opacity = "0", 
-            dom_refresh3.style.transform = "scale(.9)", dom_refresh3.style.pointerEvents = "none", 
-            dom_refresh3.title = "点击隐藏礼物栏";
-            dom_refresh.innerText = "隐藏礼物栏", updateRefreshSwitchUI(false), refresh_Video_removeStyle();
+            dom_refresh3.style.transform = "scale(.9)", dom_refresh3.style.pointerEvents = "none";
+            refresh_Video_removeStyle();
         } else {
             if (dom_toolbar.style.visibility = "hidden", "function" === typeof ExPanel_onGiftBarHide) ExPanel_onGiftBarHide();
-            if (dom_video.style = "bottom:0;z-index:25", dom_refresh.innerText = "✓ 隐藏礼物栏", 
-            dom_refresh3) dom_refresh3.title = "点击显示礼物栏";
-            if (updateRefreshSwitchUI(true), dom_refresh3) dom_refresh3.style.transition = "opacity .3s ease,transform .3s cubic-bezier(0.175, 0.885, 0.32, 1.275),background-color .3s ease,box-shadow .3s ease", 
+            if (dom_video.style = "bottom:0;z-index:25", dom_refresh3) dom_refresh3.style.transition = "opacity .3s ease,transform .3s cubic-bezier(0.175, 0.885, 0.32, 1.275),background-color .3s ease,box-shadow .3s ease", 
             dom_refresh3.style.opacity = "1", dom_refresh3.style.transform = "scale(1.1)", 
             dom_refresh3.style.pointerEvents = "auto", dom_refresh3.style.backgroundColor = "rgba(0,0,0,.8)", 
             dom_refresh3.style.boxShadow = "0 0 15px rgba(255, 102, 0, 0.6)", clearTimeout(timer_timeout), 
@@ -18237,7 +18245,8 @@ function initPkg_Refresh_Video_Func() {
             }, 800);
             refresh_Video_setStyle();
         }
-        changeToolBarZIndex(), saveData_Refresh(), resizeWindow();
+        refresh_Video_applyUI(willHide), changeToolBarZIndex(), saveData_Refresh(), 
+        resizeWindow();
     }
     let refreshVideoBtn = document.getElementById("refresh-video");
     if (refreshVideoBtn) refreshVideoBtn.addEventListener("click", e => {
@@ -18251,41 +18260,57 @@ function initPkg_Refresh_Video_Func() {
 function updateRefreshSwitchUI(isSimpleMode) {
     let swBg = document.getElementById("ex-refresh-switch");
     let swCircle = document.getElementById("ex-refresh-switch-circle");
-    if (swBg && swCircle) if (isSimpleMode) swBg.style.background = "#f60", swCircle.style.left = "14px"; else swBg.style.background = "rgba(255,255,255,0.3)", 
-    swCircle.style.left = "2px";
+    if (swBg && swCircle) swBg.style.setProperty("background", isSimpleMode ? "#f60" : "rgba(255,255,255,0.3)", "important"), 
+    swCircle.style.setProperty("left", isSimpleMode ? "14px" : "2px", "important");
+}
+
+function refresh_Video_applyUI(isHidden) {
+    const dom_refresh = document.getElementById("refresh-video");
+    const dom_refresh3 = document.getElementById("refresh-video3");
+    if (dom_refresh) dom_refresh.innerText = isHidden ? "✓ 隐藏礼物栏" : "隐藏礼物栏";
+    if (dom_refresh3) dom_refresh3.title = isHidden ? "点击显示礼物栏" : "点击隐藏礼物栏";
+    updateRefreshSwitchUI(isHidden);
 }
 
 function refresh_Video_getStatus() {
-    let dom_toolbar = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
-    if (dom_toolbar && "hidden" == dom_toolbar.style.visibility) return true; else return false;
+    return true === current_video_status;
 }
 
 function initPkg_Refresh_Video_Set() {
     const saved = Refresh_readSave();
     const cfg = saved.video;
-    if (!cfg || true != cfg.status) return;
-    const dom_toolbar = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
-    const dom_video = getValidDom([ ".layout-Player-video", ".stream__T55I3" ]);
-    const dom_refresh = document.getElementById("refresh-video");
-    const dom_refresh3 = document.getElementById("refresh-video3");
-    const dom_player_toolbar = document.getElementById("js-player-toolbar");
-    const missing = [];
-    if (!dom_toolbar) missing.push(".PlayerToolbar-ContentRow");
-    if (!dom_video) missing.push(".layout-Player-video");
-    if (missing.length && "function" === typeof ExGuard_warn) ExGuard_warn("简洁模式", "「隐藏礼物栏」恢复时缺少节点：" + missing.join(" / ") + "，这几步跳过（样式与状态照常恢复）");
-    if (dom_toolbar) dom_toolbar.style.visibility = "hidden";
-    if (dom_video) dom_video.style = "bottom:0;z-index:25";
-    if (dom_player_toolbar) {
-        dom_player_toolbar.style = Refresh_readFullScreen() ? "z-index:20" : "z-index:30";
-        const isBeta = !!document.getElementsByClassName("live-next-body")[0];
-        if (isBeta && dom_player_toolbar.parentElement) dom_player_toolbar.parentElement.style = "z-index:20";
-    }
-    if (dom_refresh3) dom_refresh3.style.opacity = "0", dom_refresh3.style.transform = "scale(.9)", 
-    dom_refresh3.style.pointerEvents = "none", dom_refresh3.title = "点击显示礼物栏";
-    if (dom_refresh) dom_refresh.innerText = "✓ 隐藏礼物栏";
-    refresh_Video_setStyle(), resizeWindow(), setTimeout(() => {
-        updateRefreshSwitchUI(true);
-    }, 500);
+    if (!cfg || true != cfg.status) return current_video_status = false, refresh_Video_applyUI(false), 
+    void 0;
+    const applySaved = function() {
+        const dom_toolbar = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
+        const dom_video = getValidDom([ ".layout-Player-video", ".stream__T55I3" ]);
+        const dom_refresh3 = document.getElementById("refresh-video3");
+        const dom_player_toolbar = document.getElementById("js-player-toolbar");
+        const missing = [];
+        if (!dom_toolbar) missing.push(".PlayerToolbar-ContentRow");
+        if (!dom_video) missing.push(".layout-Player-video");
+        if (missing.length && "function" === typeof ExGuard_warn) ExGuard_warn("简洁模式", "「隐藏礼物栏」恢复时缺少节点：" + missing.join(" / ") + "，这几步跳过（样式与状态照常恢复）");
+        if (dom_toolbar) dom_toolbar.style.visibility = "hidden", current_video_status = true; else current_video_status = false;
+        if (dom_video) dom_video.style = "bottom:0;z-index:25";
+        if (dom_player_toolbar) {
+            dom_player_toolbar.style = Refresh_readFullScreen() ? "z-index:20" : "z-index:30";
+            const isBeta = !!document.getElementsByClassName("live-next-body")[0];
+            if (isBeta && dom_player_toolbar.parentElement) dom_player_toolbar.parentElement.style = "z-index:20";
+        }
+        if (dom_refresh3) dom_refresh3.style.opacity = "0", dom_refresh3.style.transform = "scale(.9)", 
+        dom_refresh3.style.pointerEvents = "none";
+        refresh_Video_applyUI(current_video_status), refresh_Video_setStyle(), resizeWindow();
+    };
+    if (applySaved(), !current_video_status && "function" === typeof ExGuard_pollFor) ExGuard_pollFor(function() {
+        return document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
+    }, function() {
+        applySaved();
+    }, {
+        intervalMs: 500,
+        maxTries: 20,
+        tag: "隐藏礼物栏",
+        quiet: true
+    });
 }
 
 function refresh_Video_setStyle() {
@@ -21124,7 +21149,7 @@ const EX_UPDATE_LOG_SECTIONS = [ "新增功能", "改进与修复", "其它" ];
 const EX_UPDATE_LOG = {
     "2026.11.14.01": {
         "新增功能": [ "【ScriptCat】新增 ScriptCat 安装渠道与版本源：检查更新会并发探测 Greasy Fork、ScriptCat、GitHub 与 jsDelivr 并取最大值；从 ScriptCat 安装的用户会直接回到 ScriptCat 更新页。", "【更新入口】「前往更新」按安装来源自动跳转：ScriptCat 装的开 ScriptCat，Greasy Fork 装的开 Greasy Fork；来源信息缺失时默认 ScriptCat。" ],
-        "改进与修复": [ "【构建】所有用户脚本产物统一改为未压缩可读版本（保留空白与变量名），不再交付压缩代码，符合 Greasy Fork 与 ScriptCat 的公开脚本规则；体积约 1.16 MiB，仍在 2 MB 限制内。" ],
+        "改进与修复": [ "【构建】所有用户脚本产物统一改为未压缩可读版本（保留空白与变量名），不再交付压缩代码，符合 Greasy Fork 与 ScriptCat 的公开脚本规则；体积约 1.16 MiB，仍在 2 MB 限制内。", "【隐藏礼物栏·开关】修复开关 UI 永远只显示关闭状态：开关底色与滑块由带 !important 的工具类提供，普通内联样式压不过它们；现在改用同优先级的 important 覆盖，开 / 关两态都能即时切换。", "【隐藏礼物栏·状态】修复状态更新不及时：恢复与点击后立即同步内存状态与三处入口（菜单项 / 悬浮胶囊 / 开关），不再延迟 500ms；礼物栏行晚渲染或切房重绘后也会自动补应用。", "【隐藏礼物栏·全屏】修复开启后全屏视频控件永远不会下沉隐藏：不再把 .case__f4yex 的整个 style 写成 bottom:0，只设置或清除本功能的 bottom，把原生控件下沉过渡还给播放器。" ],
         "其它": [ "【测试】补充 ScriptCat 版本源探测与更新入口三条路由（ScriptCat / Greasy Fork / 未知来源）回归，npm test 保持全绿。", "【文档】README 增加 ScriptCat 安装入口与版本检查说明，并把安装顺序调整为 ScriptCat 优先。" ]
     },
     "2026.11.13.01": {
