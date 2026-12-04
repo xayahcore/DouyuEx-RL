@@ -39,7 +39,8 @@ function loadRealModule(opts) {
             isBarrageCheckDisabled: function () { return barrageCheckDisabled; },
             getMyLastBarrage: function () { return myLastBarrage; },
             getLastSelfEchoChannel: function () { return lastSelfEchoChannel; },
-            getChannelLastSeenAt: function () { return channelLastSeenAt; }
+            getChannelLastSeenAt: function () { return channelLastSeenAt; },
+            barrageCheck_removeOverlay: barrageCheck_removeOverlay
         };
     `;
 
@@ -328,7 +329,97 @@ async function runTests() {
         console.log("✓ Case 12 通过: 连发时上一条回执先到，不再把新一条误标为发送失败");
     }
 
-    console.log("=== 全部 13 项核心测试 100% 通过 ===");
+    // ---------- Case 13: 全屏下判定失败 → 播放器浮层可见（issue #21） ----------
+    // 实机取证：斗鱼在网页全屏下用样式 body.is-fullScreen .main__a3F0Y > :not(.player__jsy1T)
+    // { display: none } 把整个聊天列隐藏，列表里的删除线与提示用户根本看不到。
+    {
+        const { win, api } = loadRealModule({});
+        // 先建立一条正常回执，证明检测链路可用（否则模块按"零回执不判定"原则拒绝标注）
+        api.handleChatmsgPacket("type@=chatmsg/rid@=9999/uid@=276064895/nn@=测试大神/txt@=上一条正常弹幕/cid@=d13a/");
+        win.document.body.className = "is-fullScreen";
+
+        const li = addSelfDanmaku(win, "全屏下被屏蔽的弹幕");
+        api.checkAndTrackSelfDanmu(li);
+        await wait(700);
+
+        assertFlagged(li, "全屏下的列表标记");
+        const box = win.document.querySelector(".ex-danmaku-send-fail");
+        assert.ok(box !== null, "全屏下必须出现播放器浮层");
+        assert.strictEqual(box.getAttribute("data-ex-text"), "全屏下被屏蔽的弹幕", "浮层必须记录本条文本");
+        assert.ok(box.textContent.indexOf("全屏下被屏蔽的弹幕") !== -1, "浮层必须带上本条弹幕原文");
+        assert.ok(box.textContent.indexOf("可能发送失败") !== -1, "浮层必须写明可能发送失败");
+        assert.ok(box.title.indexOf("回执文本=上一条正常弹幕") !== -1, "浮层悬停必须带判定依据");
+        assert.ok(box.style.position === "fixed", "浮层必须脱离布局（fixed），全屏下才能稳定可见");
+        // issue 原文要的「横线或红色标识」：红色标识 + 字内横线都要有
+        assert.ok(
+            Array.from(box.children).some((el) => el.textContent === "!"),
+            "浮层必须带红色标识"
+        );
+        assert.ok(box.innerHTML.indexOf("line-through") !== -1, "浮层文本必须带字内横线");
+        api.barrageCheck_removeOverlay();
+        console.log("✓ Case 13 通过: 全屏下播放器浮层可见（红色标识 + 字内横线 + 判定依据）");
+    }
+
+    // ---------- Case 14: 非全屏不重复打扰，只保留列表标记 ----------
+    {
+        const { win, api } = loadRealModule({});
+        api.handleChatmsgPacket("type@=chatmsg/rid@=9999/uid@=276064895/nn@=测试大神/txt@=上一条正常弹幕/cid@=d14a/");
+
+        const li = addSelfDanmaku(win, "非全屏被屏蔽的弹幕");
+        api.checkAndTrackSelfDanmu(li);
+        await wait(700);
+
+        assertFlagged(li, "非全屏被屏蔽弹幕");
+        assert.strictEqual(
+            win.document.querySelector(".ex-danmaku-send-fail"), null,
+            "非全屏时列表标记已经可见，不得再弹浮层"
+        );
+        console.log("✓ Case 14 通过: 非全屏只保留列表标记，不额外打扰");
+    }
+
+    // ---------- Case 15: 迟到回执自愈时，全屏浮层一并撤销 ----------
+    {
+        const { win, api } = loadRealModule({});
+        api.handleChatmsgPacket("type@=chatmsg/rid@=9999/uid@=276064895/nn@=测试大神/txt@=上一条正常弹幕/cid@=d15a/");
+        // 新布局的全屏信号
+        win.document.body.classList.add("is-fullScreenPageNew");
+
+        const li = addSelfDanmaku(win, "全屏迟到回执弹幕");
+        api.checkAndTrackSelfDanmu(li);
+        await wait(700);
+        assert.ok(win.document.querySelector(".ex-danmaku-send-fail") !== null, "新布局全屏信号下也要出浮层");
+
+        api.handleChatmsgPacket("type@=chatmsg/rid@=9999/uid@=276064895/nn@=测试大神/txt@=全屏迟到回执弹幕/cid@=d15b/");
+        await wait(60);
+        assertNotFlagged(li, "全屏迟到回执");
+        assert.strictEqual(
+            win.document.querySelector(".ex-danmaku-send-fail"), null,
+            "回执到达后全屏浮层必须一起撤掉"
+        );
+        console.log("✓ Case 15 通过: 迟到回执到达后全屏浮层一并撤销");
+    }
+
+    // ---------- Case 16: 没走全屏信号、但聊天列整列被隐藏，同样要兜底出浮层 ----------
+    // 实机机制就是祖先隐藏（body.is-fullScreen 那条清理的是聊天列容器），
+    // 而 getComputedStyle 不继承 display，所以必须逐级向上看。
+    {
+        const { win, api } = loadRealModule({});
+        api.handleChatmsgPacket("type@=chatmsg/rid@=9999/uid@=276064895/nn@=测试大神/txt@=上一条正常弹幕/cid@=d16a/");
+        win.document.querySelector(".Barrage-main").style.display = "none";
+
+        const li = addSelfDanmaku(win, "列表被隐藏时的弹幕");
+        api.checkAndTrackSelfDanmu(li);
+        await wait(700);
+
+        assert.ok(
+            win.document.querySelector(".ex-danmaku-send-fail") !== null,
+            "聊天列整列被 display:none 隐藏时必须兜底出浮层（不依赖全屏信号）"
+        );
+        api.barrageCheck_removeOverlay();
+        console.log("✓ Case 16 通过: 聊天列整列被隐藏时兜底出浮层");
+    }
+
+    console.log("=== 全部 17 项核心测试 100% 通过 ===");
 }
 
 runTests().catch((err) => {

@@ -4658,16 +4658,108 @@ button.ui-btn--quiet {
     color: rgba(0,0,0,0.5);
     cursor: default;
     z-index: 0;
-}.enter__panel {    width: 100%;    display: none;    margin-top: 4px;}#enter__title {    cursor: pointer;    user-select: none;
-}#enter__select {    width: 190px;}.enter__option {    margin-top: 5px;}#enter__enterId {    width: 40px;}#enter__reply {    width: 150px;}#enter__word {    width: 140px;}#enter__level {    width: 25px;    text-align: center;}#enter__export {    cursor: pointer;
-    margin-left: 10px;}#enter__import {    cursor: pointer;
-    margin-left: 5px;}.gift__panel {    width: 100%;    display: none;    margin-top: 4px;}#gift__title {    cursor: pointer;    user-select: none;
-}#gift__select {    width: 113px;}.gift__option {    margin-top: 5px;}#gift__giftId {    width: 40px;}#gift__reply {    width: 150px;}#gift__export {    cursor: pointer;
-    margin-left: 10px;}#gift__import {    cursor: pointer;
-    margin-left: 5px;}.mute__panel {    width: 100%;    display: none;    margin-top: 4px;}#mute__title {    cursor: pointer;    user-select: none;
-}#mute__idlist {    cursor: pointer;
-    margin-left: 10px;}#mute__export, #mute__import {    cursor: pointer;
-    margin-left: 5px;}#mute__select {    width: 110px;}.mute__option {    margin-top: 5px;}#mute__word {    width: 70px;}#mute__count {    width: 30px;}#mute__time {    width: 65px;}.exRankPoint {
+}.enter__panel {
+    width: 100%;
+    display: none;
+    margin-top: 4px;
+}
+#enter__title {
+    cursor: pointer;
+    user-select: none;}
+#enter__select {
+    width: 190px;
+}
+
+.enter__option {
+    margin-top: 5px;
+}
+
+#enter__enterId {
+    width: 40px;
+}
+
+#enter__reply {
+    width: 150px;
+}
+
+#enter__word {
+    width: 140px;
+}
+
+#enter__level {
+    width: 25px;
+    text-align: center;
+}
+
+#enter__export {
+    cursor: pointer;    margin-left: 10px;
+}
+
+#enter__import {
+    cursor: pointer;    margin-left: 5px;
+}.gift__panel {
+    width: 100%;
+    display: none;
+    margin-top: 4px;
+}
+#gift__title {
+    cursor: pointer;
+    user-select: none;}
+#gift__select {
+    width: 113px;
+}
+
+.gift__option {
+    margin-top: 5px;
+}
+
+#gift__giftId {
+    width: 40px;
+}
+
+#gift__reply {
+    width: 150px;
+}
+
+#gift__export {
+    cursor: pointer;    margin-left: 10px;
+}
+
+#gift__import {
+    cursor: pointer;    margin-left: 5px;
+}.mute__panel {
+    width: 100%;
+    display: none;
+    margin-top: 4px;
+}
+#mute__title {
+    cursor: pointer;
+    user-select: none;}
+#mute__idlist {
+    cursor: pointer;    margin-left: 10px;
+}
+#mute__export, #mute__import {
+    cursor: pointer;    margin-left: 5px;
+}
+#mute__select {
+    width: 110px;
+}
+
+.mute__option {
+    margin-top: 5px;
+}
+
+#mute__word {
+    width: 70px;
+}
+
+#mute__count {
+    width: 30px;
+}
+
+#mute__time {
+    width: 65px;
+}.exRankPoint {
     position: absolute;
     right: 16px;
 }
@@ -4677,10 +4769,42 @@ button.ui-btn--quiet {
     bottom: -12px;
     right: 0;
     left: 0;
-}.reply__panel {    width: 100%;    display: none;    margin-top: 4px;}#reply__title {    cursor: pointer;    user-select: none;
-}#reply__select {    /* width: 190px; */    width: 100px;}#reply__time {    width: 35px;}.reply__option {    margin-top: 5px;}#reply__word {    width: 70px;}#reply__reply {    width: 147px;}#reply__export {    cursor: pointer;
-    margin-left: 10px;}#reply__import {    cursor: pointer;
-    margin-left: 5px;}.livetool__Treasure {
+}.reply__panel {
+    width: 100%;
+    display: none;
+    margin-top: 4px;
+}
+#reply__title {
+    cursor: pointer;
+    user-select: none;}
+#reply__select {
+    /* width: 190px; */
+    width: 100px;
+}
+
+#reply__time {
+    width: 35px;
+}
+
+.reply__option {
+    margin-top: 5px;
+}
+
+#reply__word {
+    width: 70px;
+}
+
+#reply__reply {
+    width: 147px;
+}
+
+#reply__export {
+    cursor: pointer;    margin-left: 10px;
+}
+
+#reply__import {
+    cursor: pointer;    margin-left: 5px;
+}.livetool__Treasure {
     width: 100%;
     position: relative;
     z-index: 999;
@@ -12947,6 +13071,12 @@ const BARRAGE_BREAKER_MIN_NODES = 5;
 
 const BARRAGE_BREAKER_MIN_MS = 5e3;
 
+const BARRAGE_OVERLAY_CLASS = "ex-danmaku-send-fail";
+
+const BARRAGE_OVERLAY_MS = 6e3;
+
+let barrageOverlayTimer = 0;
+
 let recentSelfEchoes = [];
 
 function rememberSelfEcho(text) {
@@ -13015,6 +13145,12 @@ function healDanmakuFailedMark(echoText) {
         if (contentEl.style.textDecoration = "", contentEl.style.textDecorationLine = "", 
         contentEl.style.textDecorationColor = "", tip.parentNode) tip.parentNode.removeChild(tip);
     }
+    let overlays = document.querySelectorAll("." + BARRAGE_OVERLAY_CLASS);
+    for (let i = 0; i < overlays.length; i++) {
+        if (overlays[i].getAttribute("data-ex-text") !== echoText) continue;
+        if (overlays[i].parentNode) overlays[i].parentNode.removeChild(overlays[i]);
+        clearTimeout(barrageOverlayTimer), barrageOverlayTimer = 0;
+    }
 }
 
 function recordSelfEcho(text) {
@@ -13033,7 +13169,7 @@ function judgeSelfDanmu(node, contentEl, localText, retry) {
     if (retry < 1 && selfNodeTrackedCount >= 2) return setTimeout(function() {
         judgeSelfDanmu(node, contentEl, localText, retry + 1);
     }, BARRAGE_CHECK_GRACE_MS), void 0;
-    markDanmakuFailed(node, contentEl, buildCheckDiagnostic(localText, echoText));
+    markDanmakuFailed(node, contentEl, localText, buildCheckDiagnostic(localText, echoText));
 }
 
 function buildCheckDiagnostic(localText, echoText) {
@@ -13047,10 +13183,67 @@ function buildCheckDiagnostic(localText, echoText) {
     return "回执文本=" + (echoText || "(空)") + "；本条文本=" + (localText || "(空)") + "；上次自身回执=" + ago(lastSelfEchoAt) + (lastSelfEchoChannel ? "（" + lastSelfEchoChannel + "）" : "") + "；通道活性：" + chans;
 }
 
-function markDanmakuFailed(node, contentEl, diagnostic) {
+function barrageCheck_isFullScreen() {
+    try {
+        if (document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement) return true;
+        let body = document.body;
+        if (!body || !body.classList) return false;
+        return body.classList.contains("is-fullScreen") || body.classList.contains("is-fullScreenPageNew");
+    } catch (e) {
+        return false;
+    }
+}
+
+function barrageCheck_listMarkHidden() {
+    if (barrageCheck_isFullScreen()) return true;
+    try {
+        let node = document.getElementById("js-barrage-list") || document.querySelector(".Barrage-list");
+        if (!node || !window.getComputedStyle) return false;
+        while (node && 1 === node.nodeType) {
+            if ("none" === window.getComputedStyle(node).display) return true;
+            if (node === document.body) break;
+            node = node.parentElement;
+        }
+        return false;
+    } catch (e) {
+        return false;
+    }
+}
+
+function barrageCheck_removeOverlay() {
+    clearTimeout(barrageOverlayTimer), barrageOverlayTimer = 0;
+    let olds = document.querySelectorAll("." + BARRAGE_OVERLAY_CLASS);
+    for (let i = 0; i < olds.length; i++) if (olds[i].parentNode) olds[i].parentNode.removeChild(olds[i]);
+}
+
+function barrageCheck_overlayHost() {
+    return document.fullscreenElement || document.querySelector("#__h5player") || document.querySelector("#js-player-video-case") || document.body;
+}
+
+function barrageCheck_showOverlay(localText, diagnostic) {
+    if (!barrageCheck_listMarkHidden()) return;
+    let host = barrageCheck_overlayHost();
+    if (!host) return;
+    barrageCheck_removeOverlay();
+    let box = document.createElement("div");
+    box.className = BARRAGE_OVERLAY_CLASS, box.setAttribute("data-ex-text", localText || ""), 
+    box.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);" + "display:flex;align-items:center;gap:6px;max-width:70vw;padding:6px 12px;border-radius:6px;" + "background:rgba(0,0,0,.72);font-size:13px;line-height:1.4;cursor:pointer;" + "pointer-events:auto;z-index:2147483000;";
+    let mark = document.createElement("span");
+    mark.textContent = "!", mark.style.cssText = "flex:0 0 auto;width:16px;height:16px;border-radius:50%;" + "background:#ff4d4f;color:#fff;font-size:12px;font-weight:700;line-height:16px;text-align:center;";
+    let content = document.createElement("span");
+    content.textContent = localText || "本条弹幕", content.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" + "color:#f5f5f5;text-decoration:line-through;text-decoration-color:#ff4d4f;";
+    let label = document.createElement("span");
+    label.textContent = "可能发送失败", label.style.cssText = "flex:0 0 auto;color:#ff9f9f;", 
+    box.title = "该条弹幕发送失败/可能被系统屏蔽，不会被其他人看到（可能会误判）。" + (diagnostic ? "判定依据：" + diagnostic : ""), 
+    box.appendChild(mark), box.appendChild(content), box.appendChild(label), box.addEventListener("click", barrageCheck_removeOverlay), 
+    host.appendChild(box), barrageOverlayTimer = setTimeout(barrageCheck_removeOverlay, BARRAGE_OVERLAY_MS);
+}
+
+function markDanmakuFailed(node, contentEl, localText, diagnostic) {
     if (!contentEl || !contentEl.parentNode) return;
     if (contentEl.style.textDecoration = "line-through gray 1px", contentEl.style.textDecorationLine = "line-through", 
-    contentEl.style.textDecorationColor = "gray", node.querySelector(".ex-danmaku-blocked-tip")) return;
+    contentEl.style.textDecorationColor = "gray", barrageCheck_showOverlay(localText, diagnostic), 
+    node.querySelector(".ex-danmaku-blocked-tip")) return;
     let tip = document.createElement("span");
     if (tip.className = "ex-danmaku-blocked-tip", tip.textContent = "(可能发送失败)", 
     tip.style.marginLeft = "4px", tip.style.color = "gray", tip.style.fontSize = "9px", 
@@ -21148,9 +21341,9 @@ const EX_UPDATE_LOG_SECTIONS = [ "新增功能", "改进与修复", "其它" ];
 
 const EX_UPDATE_LOG = {
     "2026.11.14.01": {
-        "新增功能": [ "【ScriptCat】新增 ScriptCat 安装渠道与版本源：检查更新会并发探测 Greasy Fork、ScriptCat、GitHub 与 jsDelivr 并取最大值；从 ScriptCat 安装的用户会直接回到 ScriptCat 更新页。", "【更新入口】「前往更新」按安装来源自动跳转：ScriptCat 装的开 ScriptCat，Greasy Fork 装的开 Greasy Fork；来源信息缺失时默认 ScriptCat。" ],
+        "新增功能": [ "【ScriptCat】新增 ScriptCat 安装渠道与版本源：检查更新会并发探测 Greasy Fork、ScriptCat、GitHub 与 jsDelivr 并取最大值；从 ScriptCat 安装的用户会直接回到 ScriptCat 更新页。", "【更新入口】「前往更新」按安装来源自动跳转：ScriptCat 装的开 ScriptCat，Greasy Fork 装的开 Greasy Fork；来源信息缺失时默认 ScriptCat。", "【弹幕·全屏可见】全屏（网页全屏 / 播放器全屏）下也能看到自己的弹幕没发出去：此前判定失败只在聊天区那条弹幕上加横线与提示，而全屏时聊天列整列被页面隐藏，等于完全没有反馈。现在播放器底部会浮出「红色标识 + 本条弹幕（字内横线）+ 可能发送失败」，悬停给出判定依据（回执文本=什么，可据此分辨是被直播间屏蔽词拦截还是真的没发出去），6 秒后自动消失、点一下也能关；只在列表标记确实看不到时才出现，平时不额外打扰。" ],
         "改进与修复": [ "【构建】所有用户脚本产物统一改为未压缩可读版本（保留空白与变量名），不再交付压缩代码，符合 Greasy Fork 与 ScriptCat 的公开脚本规则；体积约 1.16 MiB，仍在 2 MB 限制内。", "【隐藏礼物栏·开关】修复开关 UI 永远只显示关闭状态：开关底色与滑块由带 !important 的工具类提供，普通内联样式压不过它们；现在改用同优先级的 important 覆盖，开 / 关两态都能即时切换。", "【隐藏礼物栏·状态】修复状态更新不及时：恢复与点击后立即同步内存状态与三处入口（菜单项 / 悬浮胶囊 / 开关），不再延迟 500ms；礼物栏行晚渲染或切房重绘后也会自动补应用。", "【隐藏礼物栏·全屏】修复开启后全屏视频控件永远不会下沉隐藏：不再把 .case__f4yex 的整个 style 写成 bottom:0，只设置或清除本功能的 bottom，把原生控件下沉过渡还给播放器。" ],
-        "其它": [ "【测试】补充 ScriptCat 版本源探测与更新入口三条路由（ScriptCat / Greasy Fork / 未知来源）回归，npm test 保持全绿。", "【文档】README 增加 ScriptCat 安装入口与版本检查说明，并把安装顺序调整为 ScriptCat 优先。" ]
+        "其它": [ "【测试】补充 ScriptCat 版本源探测与更新入口三条路由（ScriptCat / Greasy Fork / 未知来源）回归，npm test 保持全绿。", "【文档】README 增加 ScriptCat 安装入口与版本检查说明，并把安装顺序调整为 ScriptCat 优先。", "【测试】补充弹幕发送失败的全屏浮层回归 4 组（全屏浮层内容 / 非全屏不打扰 / 迟到回执连浮层一起撤销 / 列表被隐藏时兜底），npm test 保持全绿。" ]
     },
     "2026.11.13.01": {
         "新增功能": [ "【关注列表·失败重试】关注列表读取失败后不再只能刷新页面：鼠标移到顶部「关注」入口会自动补渲染一次（下拉没展开不发请求）；确实没有人在播时显示「当前没有在播的关注」，不再是一片空白。" ],

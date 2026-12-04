@@ -47,6 +47,12 @@ const BARRAGE_ECHO_KEEP_MAX = 5;
 // 熔断阈值：跟踪到自身弹幕达到该数量且始终零回执，则停用检测
 const BARRAGE_BREAKER_MIN_NODES = 5;
 const BARRAGE_BREAKER_MIN_MS = 5000;
+// 全屏浮层：斗鱼在网页全屏 / 播放器全屏下把整个聊天列隐藏
+// （样式 body.is-fullScreen .main__a3F0Y > :not(.player__jsy1T) { display: none }），
+// 列表里的删除线与提示等于不存在，因此在播放器上再补一份可见提示。
+const BARRAGE_OVERLAY_CLASS = "ex-danmaku-send-fail";
+const BARRAGE_OVERLAY_MS = 6000;
+let barrageOverlayTimer = 0;
 
 /**
  * 最近几条自身回执的文本。
@@ -150,6 +156,15 @@ function healDanmakuFailedMark(echoText) {
     contentEl.style.textDecorationColor = "";
     if (tip.parentNode) tip.parentNode.removeChild(tip);
   }
+
+  // 全屏浮层同样撤掉：它和对上的回执文本一一对应（data-ex-text）
+  let overlays = document.querySelectorAll("." + BARRAGE_OVERLAY_CLASS);
+  for (let i = 0; i < overlays.length; i++) {
+    if (overlays[i].getAttribute("data-ex-text") !== echoText) continue;
+    if (overlays[i].parentNode) overlays[i].parentNode.removeChild(overlays[i]);
+    clearTimeout(barrageOverlayTimer);
+    barrageOverlayTimer = 0;
+  }
 }
 
 // 记录自身弹幕回执
@@ -180,7 +195,7 @@ function judgeSelfDanmu(node, contentEl, localText, retry) {
     }, BARRAGE_CHECK_GRACE_MS);
     return;
   }
-  markDanmakuFailed(node, contentEl, buildCheckDiagnostic(localText, echoText));
+  markDanmakuFailed(node, contentEl, localText, buildCheckDiagnostic(localText, echoText));
 }
 
 // 判定现场快照：比对双方 + 各回执通道的最近活动时间。
@@ -199,12 +214,116 @@ function buildCheckDiagnostic(localText, echoText) {
     "；通道活性：" + chans;
 }
 
-function markDanmakuFailed(node, contentEl, diagnostic) {
+// ---------- 全屏下的可见提示（issue #21） ----------
+/*
+ * 全屏判定看三处，任一成立就认为「列表里的标记用户看不到」：
+ *   1. Fullscreen API（播放器全屏，页面的 :fullscreen 样式也归这条）；
+ *   2. body 上的 is-fullScreen / is-fullScreenPageNew（斗鱼网页全屏，新旧两套布局各用一个）；
+ *   3. 弹幕列表被 display:none 隐藏（含整列祖先被隐藏）—— 不依赖上述信号，兜住布局再次改版。
+ */
+function barrageCheck_isFullScreen() {
+  try {
+    if (document.fullscreenElement || document.webkitFullscreenElement ||
+        document.mozFullScreenElement || document.msFullscreenElement) return true;
+    let body = document.body;
+    if (!body || !body.classList) return false;
+    return body.classList.contains("is-fullScreen") || body.classList.contains("is-fullScreenPageNew");
+  } catch (e) {
+    return false;
+  }
+}
+
+function barrageCheck_listMarkHidden() {
+  if (barrageCheck_isFullScreen()) return true;
+  try {
+    let node = document.getElementById("js-barrage-list") || document.querySelector(".Barrage-list");
+    if (!node || !window.getComputedStyle) return false;
+    // 逐级向上看 display：computed style 不继承，只查自己会漏掉"整列被隐藏"这种情形。
+    // 只认 display:none —— 页面若改用位移/零宽隐藏，仍要靠上面的全屏信号兜。
+    while (node && node.nodeType === 1) {
+      if (window.getComputedStyle(node).display === "none") return true;
+      if (node === document.body) break;
+      node = node.parentElement;
+    }
+    return false;
+  } catch (e) {
+    return false;
+  }
+}
+
+function barrageCheck_removeOverlay() {
+  clearTimeout(barrageOverlayTimer);
+  barrageOverlayTimer = 0;
+  let olds = document.querySelectorAll("." + BARRAGE_OVERLAY_CLASS);
+  for (let i = 0; i < olds.length; i++) {
+    if (olds[i].parentNode) olds[i].parentNode.removeChild(olds[i]);
+  }
+}
+
+// 真全屏时只有全屏元素内部的节点会渲染，所以优先挂全屏元素；
+// 网页全屏没走 Fullscreen API，退回播放器根节点（再退 case 容器 / body）。
+function barrageCheck_overlayHost() {
+  return document.fullscreenElement ||
+    document.querySelector("#__h5player") ||
+    document.querySelector("#js-player-video-case") ||
+    document.body;
+}
+
+/**
+ * 播放器浮层：红色标识 + 删除线文本 + 「可能发送失败」。
+ * 可见文案与列表里的标记保持一致，判定依据挂在 title 上（含 回执文本=什么），
+ * 用来区分「被直播间屏蔽词拦截」与「真的没发出去」两种情形。
+ */
+function barrageCheck_showOverlay(localText, diagnostic) {
+  if (!barrageCheck_listMarkHidden()) return;
+  let host = barrageCheck_overlayHost();
+  if (!host) return;
+
+  barrageCheck_removeOverlay();
+
+  let box = document.createElement("div");
+  box.className = BARRAGE_OVERLAY_CLASS;
+  box.setAttribute("data-ex-text", localText || "");
+  box.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);" +
+    "display:flex;align-items:center;gap:6px;max-width:70vw;padding:6px 12px;border-radius:6px;" +
+    "background:rgba(0,0,0,.72);font-size:13px;line-height:1.4;cursor:pointer;" +
+    "pointer-events:auto;z-index:2147483000;";
+
+  let mark = document.createElement("span");
+  mark.textContent = "!";
+  mark.style.cssText = "flex:0 0 auto;width:16px;height:16px;border-radius:50%;" +
+    "background:#ff4d4f;color:#fff;font-size:12px;font-weight:700;line-height:16px;text-align:center;";
+
+  let content = document.createElement("span");
+  content.textContent = localText || "本条弹幕";
+  content.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" +
+    "color:#f5f5f5;text-decoration:line-through;text-decoration-color:#ff4d4f;";
+
+  let label = document.createElement("span");
+  label.textContent = "可能发送失败";
+  label.style.cssText = "flex:0 0 auto;color:#ff9f9f;";
+
+  box.title = "该条弹幕发送失败/可能被系统屏蔽，不会被其他人看到（可能会误判）。" +
+    (diagnostic ? "判定依据：" + diagnostic : "");
+
+  box.appendChild(mark);
+  box.appendChild(content);
+  box.appendChild(label);
+  box.addEventListener("click", barrageCheck_removeOverlay);
+  host.appendChild(box);
+
+  barrageOverlayTimer = setTimeout(barrageCheck_removeOverlay, BARRAGE_OVERLAY_MS);
+}
+
+function markDanmakuFailed(node, contentEl, localText, diagnostic) {
   if (!contentEl || !contentEl.parentNode) return;
 
   contentEl.style.textDecoration = "line-through gray 1px";
   contentEl.style.textDecorationLine = "line-through";
   contentEl.style.textDecorationColor = "gray";
+
+  // 列表标记在聊天列里，全屏时整列不可见 —— 播放器上补一份
+  barrageCheck_showOverlay(localText, diagnostic);
 
   if (node.querySelector(".ex-danmaku-blocked-tip")) return;
 
