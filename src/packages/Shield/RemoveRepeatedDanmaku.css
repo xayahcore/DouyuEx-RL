@@ -4,8 +4,39 @@
   visibility: hidden !important;
 }
 
-.danmu-fbb2a3 > div {
+.ex-repeated-host {
   transition: font-size 0.5s ease !important;
+}
+
+/* 弹幕计数显示样式 */
+[data-repeat-count]::before {
+  content: "x" attr(data-repeat-count);
+  font-weight: bold;
+  display: inline-block;
+  position: absolute;
+  right: -18px;
+  bottom: 0;
+  font-size: 16px;
+  font-family: "Helvetica Neue","Helvetica","PingFang SC","Hiragino Sans GB","Microsoft YaHei","微软雅黑",Arial,sans-serif;
+  color: inherit;
+}
+
+/* 计数跳动动画 */
+@keyframes danmaku-combo-bounce {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 应用动画的类 */
+.danmaku-combo-animation::before {
+  animation: danmaku-combo-bounce 0.2s ease-out;
 }
 
 .comment-dzjy-container > div {

@@ -55,6 +55,18 @@ const BARRAGE_BREAKER_MIN_MS = 5000;
  */
 let recentSelfEchoes = [];
 
+// 全屏 / 网页全屏下聊天区不可见，判定失败时在播放器内补一条短暂浮层。
+// 浮层 4 秒后淡出并移除；同一规范化文本 3 秒内不重复弹出，避免连发刷屏。
+// 样式全部内联在本包内，不依赖其它包的 CSS 文件。
+const DANMAKU_FAIL_OVERLAY_CLASS = "ex-dm-fail-overlay";
+const DANMAKU_FAIL_OVERLAY_KEY_ATTR = "data-ex-dm-key";
+const DANMAKU_FAIL_OVERLAY_DURATION_MS = 4000;
+const DANMAKU_FAIL_OVERLAY_FADE_MS = 300;
+const DANMAKU_FAIL_OVERLAY_DEDUPE_MS = 3000;
+const DANMAKU_FAIL_OVERLAY_TEXT_LIMIT = 20;
+let danmakuFailOverlays = [];
+let danmakuFailOverlayRecent = [];
+
 function rememberSelfEcho(text) {
   if (!text) return;
   let now = Date.now();
@@ -135,6 +147,201 @@ function extractEchoText(rawPacket) {
   return normalizeDanmakuText(txt);
 }
 
+// 原生全屏根节点：任一浏览器前缀命中即可，后续浮层必须挂进这个 top-layer 子树
+function BarrageSendCheck_getNativeFullscreen() {
+  return document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.mozFullScreenElement ||
+    document.msFullscreenElement ||
+    null;
+}
+
+// 网页全屏信号（按仓库现行实现确认）：
+// - body.is-fullScreen：ExpandTool_FullScreen.js 的现役网页全屏校验；
+// - .toggle__P8TKM：Refresh_Video.js 的现役全屏态判断。
+// - .wfs-2a8e83.removed-9d4c42：旧版网页全屏态兼容（新版真机已 0 命中，仅作兜底，不单独依赖 div.wfs-2a8e83）。
+function BarrageSendCheck_isWebFullscreen() {
+  if (document.body && document.body.classList && document.body.classList.contains("is-fullScreen")) return true;
+  try {
+    if (document.querySelector(".toggle__P8TKM")) return true;
+    if (document.querySelector(".wfs-2a8e83.removed-9d4c42")) return true;
+  } catch (e) {}
+  return false;
+}
+
+function BarrageSendCheck_isFullscreenOrWeb() {
+  return !!(BarrageSendCheck_getNativeFullscreen() || BarrageSendCheck_isWebFullscreen());
+}
+
+// 浮层宿主：原生全屏优先挂全屏根（挂 body 在全屏下不可见）；
+// 否则挂当前播放器容器，网页全屏仅在完全找不到容器时才兜底 body（此时 body 仍可见）。
+function BarrageSendCheck_getFailOverlayHost() {
+  let fullscreenRoot = BarrageSendCheck_getNativeFullscreen();
+  if (fullscreenRoot) return fullscreenRoot;
+
+  let selectors = [
+    "#js-player-video-case",
+    ".layout-Player-video",
+    "#js-player-video",
+    ".layout-Player-videoEntity",
+    ".stream__T55I3",
+    ".player__jsy1T",
+    "#js-player-main",
+    ".room-Player-Box"
+  ];
+  for (let i = 0; i < selectors.length; i++) {
+    let el = null;
+    try {
+      el = document.querySelector(selectors[i]);
+    } catch (e) {}
+    if (el) return el;
+  }
+  if (BarrageSendCheck_isWebFullscreen() && document.body) return document.body;
+  return null;
+}
+
+function BarrageSendCheck_removeFailOverlay(record) {
+  if (!record) return;
+  if (record.fadeTimer) {
+    clearTimeout(record.fadeTimer);
+    record.fadeTimer = 0;
+  }
+  if (record.removeTimer) {
+    clearTimeout(record.removeTimer);
+    record.removeTimer = 0;
+  }
+  if (record.el && record.el.parentNode) {
+    try {
+      record.el.parentNode.removeChild(record.el);
+    } catch (e) {}
+  }
+  record.el = null;
+  let idx = danmakuFailOverlays.indexOf(record);
+  if (idx !== -1) danmakuFailOverlays.splice(idx, 1);
+}
+
+function BarrageSendCheck_removeFailOverlaysByKey(key) {
+  if (!key) return;
+  let snapshot = danmakuFailOverlays.slice();
+  for (let i = 0; i < snapshot.length; i++) {
+    let record = snapshot[i];
+    if (!record) continue;
+    let recordKey = record.key;
+    if (!recordKey && record.el) recordKey = record.el.getAttribute(DANMAKU_FAIL_OVERLAY_KEY_ATTR) || "";
+    if (recordKey === key) BarrageSendCheck_removeFailOverlay(record);
+  }
+  // 兜底清掉不在追踪表里的同 key 节点，避免容器切换后残留
+  let leftovers = [];
+  try {
+    leftovers = document.querySelectorAll("." + DANMAKU_FAIL_OVERLAY_CLASS);
+  } catch (e) {}
+  for (let i = 0; i < leftovers.length; i++) {
+    let el = leftovers[i];
+    if (!el || el.getAttribute(DANMAKU_FAIL_OVERLAY_KEY_ATTR) !== key) continue;
+    if (el.parentNode) {
+      try {
+        el.parentNode.removeChild(el);
+      } catch (e2) {}
+    }
+  }
+}
+
+function BarrageSendCheck_pruneFailOverlayRecent(now) {
+  while (danmakuFailOverlayRecent.length) {
+    let rec = danmakuFailOverlayRecent[0];
+    if (now - rec.at < DANMAKU_FAIL_OVERLAY_DEDUPE_MS) break;
+    danmakuFailOverlayRecent.shift();
+  }
+}
+
+function BarrageSendCheck_hasRecentFailOverlay(key, now) {
+  for (let i = 0; i < danmakuFailOverlayRecent.length; i++) {
+    let rec = danmakuFailOverlayRecent[i];
+    if (rec.key === key && now - rec.at < DANMAKU_FAIL_OVERLAY_DEDUPE_MS) return true;
+  }
+  return false;
+}
+
+// 全屏/网页全屏下弹出失败浮层；非全屏直接返回 null，不碰聊天区节点。
+function BarrageSendCheck_showFailOverlay(rawText, diagnostic) {
+  if (!BarrageSendCheck_isFullscreenOrWeb()) return null;
+  let key = normalizeDanmakuText(rawText);
+  if (!key) return null;
+
+  let now = Date.now();
+  BarrageSendCheck_pruneFailOverlayRecent(now);
+  if (BarrageSendCheck_hasRecentFailOverlay(key, now)) return null;
+
+  let host = BarrageSendCheck_getFailOverlayHost();
+  if (!host) return null;
+
+  let overlay = document.createElement("div");
+  overlay.className = DANMAKU_FAIL_OVERLAY_CLASS;
+  overlay.setAttribute(DANMAKU_FAIL_OVERLAY_KEY_ATTR, key);
+  overlay.setAttribute("role", "status");
+  overlay.setAttribute("aria-live", "polite");
+
+  let excerpt = key.length > DANMAKU_FAIL_OVERLAY_TEXT_LIMIT
+    ? key.slice(0, DANMAKU_FAIL_OVERLAY_TEXT_LIMIT) + "…"
+    : key;
+  overlay.textContent = "弹幕可能发送失败：" + excerpt;
+  overlay.title = "该条弹幕发送失败/可能被系统屏蔽，不会被其他人看到（可能会误判，不一定真的没发出去）。" +
+    (diagnostic ? "判定依据：" + diagnostic + "。" : "") +
+    "若本条其实已发出，可截图此提示反馈。";
+
+  // 非阻塞、高层级、深色半透明底 + 浅色字（浅色页面模式下同样清晰）
+  overlay.style.position = "fixed";
+  overlay.style.top = "72px";
+  overlay.style.left = "50%";
+  overlay.style.transform = "translateX(-50%)";
+  overlay.style.maxWidth = "78vw";
+  overlay.style.padding = "8px 14px";
+  overlay.style.borderRadius = "6px";
+  overlay.style.boxSizing = "border-box";
+  overlay.style.backgroundColor = "rgba(18, 18, 18, 0.84)";
+  overlay.style.color = "#ffffff";
+  overlay.style.fontSize = "14px";
+  overlay.style.lineHeight = "1.45";
+  overlay.style.fontWeight = "500";
+  overlay.style.fontFamily = "\"Microsoft YaHei\", \"PingFang SC\", Arial, sans-serif";
+  overlay.style.textAlign = "center";
+  overlay.style.textShadow = "0 1px 2px rgba(0, 0, 0, 0.6)";
+  overlay.style.boxShadow = "0 2px 10px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.14)";
+  overlay.style.zIndex = "2147483647";
+  overlay.style.pointerEvents = "none";
+  overlay.style.userSelect = "none";
+  overlay.style.opacity = "1";
+  overlay.style.transition = "opacity 0.3s ease";
+  overlay.style.whiteSpace = "normal";
+  overlay.style.wordBreak = "break-word";
+
+  try {
+    host.appendChild(overlay);
+  } catch (e) {
+    return null;
+  }
+
+  let record = { el: overlay, key: key, fadeTimer: 0, removeTimer: 0 };
+  danmakuFailOverlays.push(record);
+  danmakuFailOverlayRecent.push({ key: key, at: now });
+
+  let fadeDelay = Math.max(0, DANMAKU_FAIL_OVERLAY_DURATION_MS - DANMAKU_FAIL_OVERLAY_FADE_MS);
+  record.fadeTimer = setTimeout(function () {
+    record.fadeTimer = 0;
+    if (record.el) {
+      try {
+        record.el.style.opacity = "0";
+      } catch (e) {}
+    }
+  }, fadeDelay);
+  record.removeTimer = setTimeout(function () {
+    record.removeTimer = 0;
+    BarrageSendCheck_removeFailOverlay(record);
+  }, DANMAKU_FAIL_OVERLAY_DURATION_MS);
+
+  return overlay;
+}
+
 // 迟到回执自愈：撤销此前误标的删除线与提示标签
 function healDanmakuFailedMark(echoText) {
   if (!echoText) return;
@@ -150,6 +357,8 @@ function healDanmakuFailedMark(echoText) {
     contentEl.style.textDecorationColor = "";
     if (tip.parentNode) tip.parentNode.removeChild(tip);
   }
+  // 迟到回执同样同步移除对应文本的全屏浮层（同文本多个都移除）
+  BarrageSendCheck_removeFailOverlaysByKey(echoText);
 }
 
 // 记录自身弹幕回执
@@ -205,6 +414,13 @@ function markDanmakuFailed(node, contentEl, diagnostic) {
   contentEl.style.textDecoration = "line-through gray 1px";
   contentEl.style.textDecorationLine = "line-through";
   contentEl.style.textDecorationColor = "gray";
+
+  // 全屏/网页全屏时聊天区看不到，额外在播放器/全屏根内弹一条短暂浮层；
+  // 非全屏下该 helper 直接返回，不影响原有聊天区提示。
+  let failText = normalizeDanmakuText(contentEl.innerText || contentEl.textContent);
+  if (failText) {
+    BarrageSendCheck_showFailOverlay(failText, diagnostic);
+  }
 
   if (node.querySelector(".ex-danmaku-blocked-tip")) return;
 

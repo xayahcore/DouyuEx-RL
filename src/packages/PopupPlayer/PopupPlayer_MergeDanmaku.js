@@ -225,10 +225,17 @@ function MergeDanmaku_wrapRenderer() {
   if (!proto || typeof proto.render !== "function") return false;
   msRendererProto = proto;
   const orig = proto.render;
+  const W = (typeof unsafeWindow !== "undefined" && unsafeWindow) ? unsafeWindow : window;
   proto.render = function (cm) {
     const r = orig.apply(this, arguments);
     try {
-      MergeDanmaku_onRendered(cm);
+      // 页面级渲染回调是其它包（如「屏蔽重复弹幕」）的订阅入口：
+      // 有它时走它（内部仍会调用 MergeDanmaku_onRendered），没有时退回直接处理。
+      if (W && typeof W.__onDouyuExDanmakuRendered === "function") {
+        W.__onDouyuExDanmakuRendered(cm);
+      } else {
+        MergeDanmaku_onRendered(cm);
+      }
     } catch (e) {
       // 包装在原生渲染主路径上，异常必须吞掉，绝不能影响原生弹幕
     }

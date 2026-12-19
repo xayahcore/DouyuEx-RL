@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/xayahcore/DouyuEx-RL
 // @supportURL   https://github.com/xayahcore/DouyuEx-RL/issues
 // @icon         data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTA4cHgiIGhlaWdodD0iMTA4cHgiIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPueyvueBteeQgzwvdGl0bGU+CiAgICA8ZyBpZD0i6aG16Z2iLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSLnsr7ngbXnkIMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODMwNzY5LCAwLjgzMDc2OSkiIGZpbGwtcnVsZT0ibm9uemVybyI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDEwNi4zMzg0NjEgQzIzLjgyNzY5MjIsMTA2LjMzODQ2MSAwLDgyLjUxMDc2OTIgMCw1My4xNjkyMzA3IEMwLDUxLjAwMzA3NjkgMS43NzIzMDc3NSw0OS4yMzA3NjkyIDMuOTM4NDYxNSw0OS4yMzA3NjkyIEwzMy40NzY5MjMsNDkuMjMwNzY5MiBDMzUuNjQzMDc2OSw0OS4yMzA3NjkyIDM3LjQxNTM4NDUsNTEuMDAzMDc3IDM3LjQxNTM4NDYsNTMuMTY5MjMwNyBDMzcuNDE1Mzg0Niw2MS44MzM4NDYxIDQ0LjUwNDYxNTQsNjguOTIzMDc2OSA1My4xNjkyMzA3LDY4LjkyMzA3NjkgQzYxLjgzMzg0NjEsNjguOTIzMDc2OSA2OC45MjMwNzY5LDYxLjgzMzg0NjEgNjguOTIzMDc2OSw1My4xNjkyMzA3IEM2OC45MjMwNzY5LDUxLjAwMzA3NjkgNzAuNjk1Mzg0Niw0OS4yMzA3NjkyIDcyLjg2MTUzODUsNDkuMjMwNzY5MiBMMTAyLjQsNDkuMjMwNzY5MiBDMTA0LjU2NjE1NCw0OS4yMzA3NjkyIDEwNi4zMzg0NjEsNTEuMDAzMDc3IDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw4Mi41MTA3NjkyIDgyLjUxMDc2OTIsMTA2LjMzODQ2MSA1My4xNjkyMzA3LDEwNi4zMzg0NjEgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iIzMzMzYzQSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNOC4wNzM4NDYxMiw1Ny4xMDc2OTIyIEMxMC4wNDMwNzY5LDgwLjI0NjE1MzcgMjkuNTM4NDYxNSw5OC40NjE1Mzg1IDUzLjE2OTIzMDcsOTguNDYxNTM4NSBDNzYuOCw5OC40NjE1Mzg1IDk2LjI5NTM4NDYsODAuMjQ2MTUzOSA5OC4yNjQ2MTU0LDU3LjEwNzY5MjIgTDc2LjUwNDYxNTQsNTcuMTA3NjkyMiBDNzQuNjMzODQ2MSw2OC4yMzM4NDYxIDY0Ljg4NjE1MzksNzYuOCA1My4xNjkyMzA3LDc2LjggQzQxLjQ1MjMwNzYsNzYuOCAzMS43MDQ2MTU0LDY4LjIzMzg0NjEgMjkuODMzODQ2MSw1Ny4xMDc2OTIyIEw4LjA3Mzg0NjEyLDU3LjEwNzY5MjIgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwOCwzLjkzODQ2MTUgQzI1Ljk5Mzg0NjEsMy45Mzg0NjE1IDMuOTM4NDYxNSwyNS45OTM4NDYxIDMuOTM4NDYxNSw1My4xNjkyMzA3IEwzMy40NzY5MjMsNTMuMTY5MjMwNyBDMzMuNDc2OTIzLDQyLjMzODQ2MTUgNDIuMzM4NDYxNSwzMy40NzY5MjMgNTMuMTY5MjMwOCwzMy40NzY5MjMgQzY0LDMzLjQ3NjkyMyA3Mi44NjE1Mzg1LDQyLjMzODQ2MTUgNzIuODYxNTM4NSw1My4xNjkyMzA3IEwxMDIuNCw1My4xNjkyMzA3IEMxMDIuNCwyNS45OTM4NDYxIDgwLjM0NDYxNTQsMy45Mzg0NjE1IDUzLjE2OTIzMDgsMy45Mzg0NjE1IFoiIGlkPSLot6/lvoQiIGZpbGw9IiNENjA5MDkiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTEwMi40LDU3LjEwNzY5MjIgTDcyLjg2MTUzODUsNTcuMTA3NjkyMiBDNzAuNjk1Mzg0Niw1Ny4xMDc2OTIyIDY4LjkyMzA3Nyw1NS4zMzUzODQ1IDY4LjkyMzA3NjksNTMuMTY5MjMwNyBDNjguOTIzMDc2OSw0NC41MDQ2MTU0IDYxLjgzMzg0NjEsMzcuNDE1Mzg0NiA1My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDU1LjMzNTM4NDYgMzUuNjQzMDc2OSw1Ny4xMDc2OTIyIDMzLjQ3NjkyMyw1Ny4xMDc2OTIyIEwzLjkzODQ2MTUsNTcuMTA3NjkyMiBDMS43NzIzMDc2Miw1Ny4xMDc2OTIyIDAsNTUuMzM1Mzg0NSAwLDUzLjE2OTIzMDcgQzAsMjMuODI3NjkyMiAyMy44Mjc2OTIzLDAgNTMuMTY5MjMwNywwIEM4Mi41MTA3NjkyLDAgMTA2LjMzODQ2MSwyMy44Mjc2OTIyIDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw1NS4zMzUzODQ2IDEwNC41NjYxNTQsNTcuMTA3NjkyMiAxMDIuNCw1Ny4xMDc2OTIyIFoiIGlkPSLot6/lvoQiIGZpbGw9IiMzMzM2M0EiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTc2LjUwNDYxNTQsNDkuMjMwNzY5MyBMOTguMzYzMDc2OSw0OS4yMzA3NjkzIEM5Ni4yOTUzODQ2LDI2LjA5MjMwNzYgNzYuOCw3Ljg3NjkyMyA1My4xNjkyMzA3LDcuODc2OTIzIEMyOS41Mzg0NjE1LDcuODc2OTIzIDEwLjA0MzA3NjksMjYuMDkyMzA3NiA4LjA3Mzg0NjEyLDQ5LjIzMDc2OTMgTDI5LjkzMjMwNzYsNDkuMjMwNzY5MyBDMzEuNzA0NjE1NCwzOC4xMDQ2MTU0IDQxLjQ1MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY0Ljg4NjE1MzksMjkuNTM4NDYxNSA3NC42MzM4NDYxLDM4LjEwNDYxNTQgNzYuNTA0NjE1NCw0OS4yMzA3NjkzIEw3Ni41MDQ2MTU0LDQ5LjIzMDc2OTMgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0Q2MDkwOSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwNyw3Ni44IEM0MC4xNzIzMDc2LDc2LjggMjkuNTM4NDYxNSw2Ni4xNjYxNTM5IDI5LjUzODQ2MTUsNTMuMTY5MjMwNyBDMjkuNTM4NDYxNSw0MC4xNzIzMDc2IDQwLjE3MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY2LjE2NjE1MzksMjkuNTM4NDYxNSA3Ni44LDQwLjE3MjMwNzYgNzYuOCw1My4xNjkyMzA3IEM3Ni44LDY2LjE2NjE1MzkgNjYuMTY2MTUzOSw3Ni44IDUzLjE2OTIzMDcsNzYuOCBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDYxLjgzMzg0NjEgNDQuNTA0NjE1NCw2OC45MjMwNzY5IDUzLjE2OTIzMDcsNjguOTIzMDc2OSBDNjEuODMzODQ2MSw2OC45MjMwNzY5IDY4LjkyMzA3NjksNjEuODMzODQ2MSA2OC45MjMwNzY5LDUzLjE2OTIzMDcgQzY4LjkyMzA3NjksNDQuNTA0NjE1NCA2MS44MzM4NDYxLDM3LjQxNTM4NDYgNTMuMTY5MjMwNywzNy40MTUzODQ2IEw1My4xNjkyMzA3LDM3LjQxNTM4NDYgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNDMuMzIzMDc2OSw1My4xNjkyMzA3IEM0My4zMjMwNzY5LDU4LjYwNzExMTQgNDcuNzMxMzUwMSw2My4wMTUzODQ2IDUzLjE2OTIzMDcsNjMuMDE1Mzg0NiBDNTguNjA3MTExNCw2My4wMTUzODQ2IDYzLjAxNTM4NDYsNTguNjA3MTExNCA2My4wMTUzODQ2LDUzLjE2OTIzMDcgQzYzLjAxNTM4NDYsNDcuNzMxMzUwMSA1OC42MDcxMTE0LDQzLjMyMzA3NjkgNTMuMTY5MjMwNyw0My4zMjMwNzY5IEM0Ny43MzEzNTAxLDQzLjMyMzA3NjkgNDMuMzIzMDc2OSw0Ny43MzEzNTAxIDQzLjMyMzA3NjksNTMuMTY5MjMwNyBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=
-// @version      2026.11.14.01
+// @version      2026.12.19.01
 // @description  DouyuEx-RL 纯净重构版：源头全链路无缝最高画质（彻底告别开播二次切流卡顿）/ 活跃榜贡献值原生极速注入 / 物理单例长连接多路复用 / 优雅阻断P2P上传 / 彻底去除弹窗广告 / 剥离历史冗余死重
 // @author       xayahcore
 // @match			*://*.douyu.com/0*
@@ -5012,13 +5012,45 @@ button.ui-btn--quiet {
   visibility: hidden !important;
 }
 
-.danmu-fbb2a3 > div {
+.ex-repeated-host {
   transition: font-size 0.5s ease !important;
+}
+
+/* 弹幕计数显示样式 */
+[data-repeat-count]::before {
+  content: "x" attr(data-repeat-count);
+  font-weight: bold;
+  display: inline-block;
+  position: absolute;
+  right: -18px;
+  bottom: 0;
+  font-size: 16px;
+  font-family: "Helvetica Neue","Helvetica","PingFang SC","Hiragino Sans GB","Microsoft YaHei","微软雅黑",Arial,sans-serif;
+  color: inherit;
+}
+
+/* 计数跳动动画 */
+@keyframes danmaku-combo-bounce {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 应用动画的类 */
+.danmaku-combo-animation::before {
+  animation: danmaku-combo-bounce 0.2s ease-out;
 }
 
 .comment-dzjy-container > div {
   z-index: 99 !important;
-}/* 标题栏「观看时间 / 开播时间」：紧挨「复制直播流」右侧（2026-10-27 从「本月消费」搬来）
+}
+/* 标题栏「观看时间 / 开播时间」：紧挨「复制直播流」右侧（2026-10-27 从「本月消费」搬来）
    标题栏一行里宽度有限：整块限宽、每一项自己出省略号，
    宁可截断成「…」（悬停有完整值），也不把标题栏挤成两行或撑破排版。 */
 .ex-title-time {
@@ -11008,12 +11040,7 @@ function initPkg_ExpandTool_Shield() {
         if (value > 300) value = 300;
         if (secEl.value = value, "undefined" !== typeof repeatedDanmakuSeconds) repeatedDanmakuSeconds = value;
         if ("function" === typeof setLocalRepeatedDanmakuSeconds) setLocalRepeatedDanmakuSeconds(value);
-        if ("undefined" !== typeof isRemoveRepeatedDanmaku && isRemoveRepeatedDanmaku) {
-            if ("undefined" !== typeof repeatedDanmakuDomHook && repeatedDanmakuDomHook) repeatedDanmakuDomHook.closeHook(), 
-            repeatedDanmakuDomHook = null;
-            if ("function" === typeof stopRepeatedDanmakuCleanupTimer) stopRepeatedDanmakuCleanupTimer();
-            if ("function" === typeof removeRepeatedDanmaku) removeRepeatedDanmaku();
-        }
+        if ("undefined" !== typeof isRemoveRepeatedDanmaku && isRemoveRepeatedDanmaku) if ("function" === typeof RemoveRepeatedDanmaku_applyWindow) RemoveRepeatedDanmaku_applyWindow(); else if ("function" === typeof removeRepeatedDanmaku) removeRepeatedDanmaku();
     });
     if (zoomEl) zoomEl.checked = "function" === typeof getLocalIsEnlargeDanmaku ? getLocalIsEnlargeDanmaku() : false, 
     zoomEl.addEventListener("change", function() {
@@ -11025,15 +11052,10 @@ function initPkg_ExpandTool_Shield() {
         if ("undefined" !== typeof isRemoveRepeatedDanmaku) isRemoveRepeatedDanmaku = !!repEl.checked;
         if (isRemoveRepeatedDanmaku) {
             if ("function" === typeof removeRepeatedDanmaku) removeRepeatedDanmaku();
-        } else {
-            if ("undefined" !== typeof repeatedDanmakuDomHook && repeatedDanmakuDomHook) repeatedDanmakuDomHook.closeHook(), 
-            repeatedDanmakuDomHook = null;
-            if ("function" === typeof stopRepeatedDanmakuCleanupTimer) stopRepeatedDanmakuCleanupTimer();
-            if ("function" === typeof StyleHook_remove) StyleHook_remove("Ex_Style_RemoveRepeatedDanmaku"), 
-            StyleHook_remove("Ex_Style_RemoveRepeatedDanmaku_Count");
-        }
+        } else if ("function" === typeof stopRemoveRepeatedDanmaku) stopRemoveRepeatedDanmaku(); else if ("function" === typeof stopRepeatedDanmakuCleanupTimer) stopRepeatedDanmakuCleanupTimer();
         if ("function" === typeof saveRemoveRepeatedDanmaku) saveRemoveRepeatedDanmaku();
     });
+    if ("undefined" !== typeof isRemoveRepeatedDanmaku && isRemoveRepeatedDanmaku && "function" === typeof removeRepeatedDanmaku) removeRepeatedDanmaku();
 }
 
 function initPkg_ExpandTool_TabSwitch() {
@@ -12949,6 +12971,22 @@ const BARRAGE_BREAKER_MIN_MS = 5e3;
 
 let recentSelfEchoes = [];
 
+const DANMAKU_FAIL_OVERLAY_CLASS = "ex-dm-fail-overlay";
+
+const DANMAKU_FAIL_OVERLAY_KEY_ATTR = "data-ex-dm-key";
+
+const DANMAKU_FAIL_OVERLAY_DURATION_MS = 4e3;
+
+const DANMAKU_FAIL_OVERLAY_FADE_MS = 300;
+
+const DANMAKU_FAIL_OVERLAY_DEDUPE_MS = 3e3;
+
+const DANMAKU_FAIL_OVERLAY_TEXT_LIMIT = 20;
+
+let danmakuFailOverlays = [];
+
+let danmakuFailOverlayRecent = [];
+
 function rememberSelfEcho(text) {
     if (!text) return;
     let now = Date.now();
@@ -13004,6 +13042,138 @@ function extractEchoText(rawPacket) {
     return normalizeDanmakuText(txt);
 }
 
+function BarrageSendCheck_getNativeFullscreen() {
+    return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement || null;
+}
+
+function BarrageSendCheck_isWebFullscreen() {
+    if (document.body && document.body.classList && document.body.classList.contains("is-fullScreen")) return true;
+    try {
+        if (document.querySelector(".toggle__P8TKM")) return true;
+        if (document.querySelector(".wfs-2a8e83.removed-9d4c42")) return true;
+    } catch (e) {}
+    return false;
+}
+
+function BarrageSendCheck_isFullscreenOrWeb() {
+    return !!(BarrageSendCheck_getNativeFullscreen() || BarrageSendCheck_isWebFullscreen());
+}
+
+function BarrageSendCheck_getFailOverlayHost() {
+    let fullscreenRoot = BarrageSendCheck_getNativeFullscreen();
+    if (fullscreenRoot) return fullscreenRoot;
+    let selectors = [ "#js-player-video-case", ".layout-Player-video", "#js-player-video", ".layout-Player-videoEntity", ".stream__T55I3", ".player__jsy1T", "#js-player-main", ".room-Player-Box" ];
+    for (let i = 0; i < selectors.length; i++) {
+        let el = null;
+        try {
+            el = document.querySelector(selectors[i]);
+        } catch (e) {}
+        if (el) return el;
+    }
+    if (BarrageSendCheck_isWebFullscreen() && document.body) return document.body;
+    return null;
+}
+
+function BarrageSendCheck_removeFailOverlay(record) {
+    if (!record) return;
+    if (record.fadeTimer) clearTimeout(record.fadeTimer), record.fadeTimer = 0;
+    if (record.removeTimer) clearTimeout(record.removeTimer), record.removeTimer = 0;
+    if (record.el && record.el.parentNode) try {
+        record.el.parentNode.removeChild(record.el);
+    } catch (e) {}
+    record.el = null;
+    let idx = danmakuFailOverlays.indexOf(record);
+    if (-1 !== idx) danmakuFailOverlays.splice(idx, 1);
+}
+
+function BarrageSendCheck_removeFailOverlaysByKey(key) {
+    if (!key) return;
+    let snapshot = danmakuFailOverlays.slice();
+    for (let i = 0; i < snapshot.length; i++) {
+        let record = snapshot[i];
+        if (!record) continue;
+        let recordKey = record.key;
+        if (!recordKey && record.el) recordKey = record.el.getAttribute(DANMAKU_FAIL_OVERLAY_KEY_ATTR) || "";
+        if (recordKey === key) BarrageSendCheck_removeFailOverlay(record);
+    }
+    let leftovers = [];
+    try {
+        leftovers = document.querySelectorAll("." + DANMAKU_FAIL_OVERLAY_CLASS);
+    } catch (e) {}
+    for (let i = 0; i < leftovers.length; i++) {
+        let el = leftovers[i];
+        if (!el || el.getAttribute(DANMAKU_FAIL_OVERLAY_KEY_ATTR) !== key) continue;
+        if (el.parentNode) try {
+            el.parentNode.removeChild(el);
+        } catch (e2) {}
+    }
+}
+
+function BarrageSendCheck_pruneFailOverlayRecent(now) {
+    while (danmakuFailOverlayRecent.length) {
+        let rec = danmakuFailOverlayRecent[0];
+        if (now - rec.at < DANMAKU_FAIL_OVERLAY_DEDUPE_MS) break;
+        danmakuFailOverlayRecent.shift();
+    }
+}
+
+function BarrageSendCheck_hasRecentFailOverlay(key, now) {
+    for (let i = 0; i < danmakuFailOverlayRecent.length; i++) {
+        let rec = danmakuFailOverlayRecent[i];
+        if (rec.key === key && now - rec.at < DANMAKU_FAIL_OVERLAY_DEDUPE_MS) return true;
+    }
+    return false;
+}
+
+function BarrageSendCheck_showFailOverlay(rawText, diagnostic) {
+    if (!BarrageSendCheck_isFullscreenOrWeb()) return null;
+    let key = normalizeDanmakuText(rawText);
+    if (!key) return null;
+    let now = Date.now();
+    if (BarrageSendCheck_pruneFailOverlayRecent(now), BarrageSendCheck_hasRecentFailOverlay(key, now)) return null;
+    let host = BarrageSendCheck_getFailOverlayHost();
+    if (!host) return null;
+    let overlay = document.createElement("div");
+    overlay.className = DANMAKU_FAIL_OVERLAY_CLASS, overlay.setAttribute(DANMAKU_FAIL_OVERLAY_KEY_ATTR, key), 
+    overlay.setAttribute("role", "status"), overlay.setAttribute("aria-live", "polite");
+    let excerpt = key.length > DANMAKU_FAIL_OVERLAY_TEXT_LIMIT ? key.slice(0, DANMAKU_FAIL_OVERLAY_TEXT_LIMIT) + "…" : key;
+    overlay.textContent = "弹幕可能发送失败：" + excerpt, overlay.title = "该条弹幕发送失败/可能被系统屏蔽，不会被其他人看到（可能会误判，不一定真的没发出去）。" + (diagnostic ? "判定依据：" + diagnostic + "。" : "") + "若本条其实已发出，可截图此提示反馈。", 
+    overlay.style.position = "fixed", overlay.style.top = "72px", overlay.style.left = "50%", 
+    overlay.style.transform = "translateX(-50%)", overlay.style.maxWidth = "78vw", 
+    overlay.style.padding = "8px 14px", overlay.style.borderRadius = "6px", overlay.style.boxSizing = "border-box", 
+    overlay.style.backgroundColor = "rgba(18, 18, 18, 0.84)", overlay.style.color = "#ffffff", 
+    overlay.style.fontSize = "14px", overlay.style.lineHeight = "1.45", overlay.style.fontWeight = "500", 
+    overlay.style.fontFamily = '"Microsoft YaHei", "PingFang SC", Arial, sans-serif', 
+    overlay.style.textAlign = "center", overlay.style.textShadow = "0 1px 2px rgba(0, 0, 0, 0.6)", 
+    overlay.style.boxShadow = "0 2px 10px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.14)", 
+    overlay.style.zIndex = "2147483647", overlay.style.pointerEvents = "none", overlay.style.userSelect = "none", 
+    overlay.style.opacity = "1", overlay.style.transition = "opacity 0.3s ease", 
+    overlay.style.whiteSpace = "normal", overlay.style.wordBreak = "break-word";
+    try {
+        host.appendChild(overlay);
+    } catch (e) {
+        return null;
+    }
+    let record = {
+        el: overlay,
+        key: key,
+        fadeTimer: 0,
+        removeTimer: 0
+    };
+    danmakuFailOverlays.push(record), danmakuFailOverlayRecent.push({
+        key: key,
+        at: now
+    });
+    let fadeDelay = Math.max(0, DANMAKU_FAIL_OVERLAY_DURATION_MS - DANMAKU_FAIL_OVERLAY_FADE_MS);
+    return record.fadeTimer = setTimeout(function() {
+        if (record.fadeTimer = 0, record.el) try {
+            record.el.style.opacity = "0";
+        } catch (e) {}
+    }, fadeDelay), record.removeTimer = setTimeout(function() {
+        record.removeTimer = 0, BarrageSendCheck_removeFailOverlay(record);
+    }, DANMAKU_FAIL_OVERLAY_DURATION_MS), overlay;
+}
+
 function healDanmakuFailedMark(echoText) {
     if (!echoText) return;
     let tips = document.querySelectorAll(".ex-danmaku-blocked-tip");
@@ -13015,6 +13185,7 @@ function healDanmakuFailedMark(echoText) {
         if (contentEl.style.textDecoration = "", contentEl.style.textDecorationLine = "", 
         contentEl.style.textDecorationColor = "", tip.parentNode) tip.parentNode.removeChild(tip);
     }
+    BarrageSendCheck_removeFailOverlaysByKey(echoText);
 }
 
 function recordSelfEcho(text) {
@@ -13049,8 +13220,11 @@ function buildCheckDiagnostic(localText, echoText) {
 
 function markDanmakuFailed(node, contentEl, diagnostic) {
     if (!contentEl || !contentEl.parentNode) return;
-    if (contentEl.style.textDecoration = "line-through gray 1px", contentEl.style.textDecorationLine = "line-through", 
-    contentEl.style.textDecorationColor = "gray", node.querySelector(".ex-danmaku-blocked-tip")) return;
+    contentEl.style.textDecoration = "line-through gray 1px", contentEl.style.textDecorationLine = "line-through", 
+    contentEl.style.textDecorationColor = "gray";
+    let failText = normalizeDanmakuText(contentEl.innerText || contentEl.textContent);
+    if (failText) BarrageSendCheck_showFailOverlay(failText, diagnostic);
+    if (node.querySelector(".ex-danmaku-blocked-tip")) return;
     let tip = document.createElement("span");
     if (tip.className = "ex-danmaku-blocked-tip", tip.textContent = "(可能发送失败)", 
     tip.style.marginLeft = "4px", tip.style.color = "gray", tip.style.fontSize = "9px", 
@@ -15899,10 +16073,11 @@ function MergeDanmaku_wrapRenderer() {
     if (!proto || "function" !== typeof proto.render) return false;
     msRendererProto = proto;
     const orig = proto.render;
+    const W = "undefined" !== typeof unsafeWindow && unsafeWindow ? unsafeWindow : window;
     return proto.render = function(cm) {
         const r = orig.apply(this, arguments);
         try {
-            MergeDanmaku_onRendered(cm);
+            if (W && "function" === typeof W.__onDouyuExDanmakuRendered) W.__onDouyuExDanmakuRendered(cm); else MergeDanmaku_onRendered(cm);
         } catch (e) {}
         return r;
     }, true;
@@ -18123,6 +18298,19 @@ function initPkg_Refresh_BarrageFrame_Set() {
 
 let video_num = 0;
 
+let current_video_status = (() => {
+    try {
+        if ("function" !== typeof Refresh_readSave) return false;
+        const saved = Refresh_readSave();
+        const video = saved && saved.video;
+        return !!(video && true === video.status);
+    } catch (e) {
+        return false;
+    }
+})();
+
+let refresh_Video_pendingRestore = false;
+
 function initPkg_Refresh_Video() {
     let timer = setInterval(() => {
         const controlbar = getValidDom([ ".right-e7ea5d", ".right-17e251" ]);
@@ -18158,12 +18346,17 @@ function initPkg_Refresh_Video_Func() {
         let chatPanel_isHidden = false;
         if (document.querySelector(".wfs-2a8e83.removed-9d4c42")) video_fullPage = true; else if (document.querySelector(".toggle__P8TKM")) video_fullPage = true;
         if (document.querySelector(".shrink__Sd0uK")) chatPanel_isHidden = true;
+        const isHidden = refresh_Video_getStatus();
+        if (isHidden) {
+            const dom_toolbar = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
+            if (dom_toolbar) dom_toolbar.style.visibility = "hidden";
+        }
         const dom_player_toolbar = document.getElementById("js-player-toolbar");
-        if (dom_player_toolbar) dom_player_toolbar.style = video_fullPage ? "z-index:20" : "z-index:30"; else if ("function" === typeof ExGuard_warn) ExGuard_warn("简洁模式", "播放器工具条不存在，本次跳过 z-index 调整");
+        if (dom_player_toolbar) dom_player_toolbar.style.setProperty("z-index", video_fullPage ? "20" : "30"); else if ("function" === typeof ExGuard_warn) ExGuard_warn("简洁模式", "播放器工具条不存在，本次跳过 z-index 调整");
         const dom_casebar = document.getElementsByClassName("case__f4yex")[0];
-        if (dom_casebar) dom_casebar.style = (video_fullScreen || video_fullPage && chatPanel_isHidden) && refresh_Video_getStatus() ? "bottom: -84px;" : "bottom: 0;";
+        if (dom_casebar) if ((video_fullScreen || video_fullPage && chatPanel_isHidden) && isHidden) dom_casebar.style.bottom = "-84px"; else dom_casebar.style.removeProperty("bottom");
         const isBeta = !!document.getElementsByClassName("live-next-body")[0];
-        if (isBeta && dom_player_toolbar && dom_player_toolbar.parentElement) dom_player_toolbar.parentElement.style = "z-index:20";
+        if (isBeta && dom_player_toolbar && dom_player_toolbar.parentElement) dom_player_toolbar.parentElement.style.setProperty("z-index", "20");
     }
     new DomHook(".right-17e251", true, () => {
         changeToolBarZIndex();
@@ -18209,34 +18402,34 @@ function initPkg_Refresh_Video_Func() {
         refresh_video3.style.backgroundColor = "rgba(0,0,0,.55)", setRefreshVideo3Show();
     });
     function toggleRefreshVideo() {
-        let dom_toolbar = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
-        let dom_video = getValidDom([ ".layout-Player-video", ".stream__T55I3" ]);
-        let dom_refresh = document.getElementById("refresh-video");
-        let dom_refresh3 = document.getElementById("refresh-video3");
-        if (!dom_toolbar || !dom_video || !dom_refresh) return;
-        if ("hidden" == dom_toolbar.style.visibility) {
-            if (dom_toolbar.style.visibility = "visible", "function" === typeof ExPanel_onGiftBarShow) ExPanel_onGiftBarShow();
-            if (dom_video.style = "", dom_refresh3) dom_refresh3.style.opacity = "0", 
-            dom_refresh3.style.transform = "scale(.9)", dom_refresh3.style.pointerEvents = "none", 
-            dom_refresh3.title = "点击隐藏礼物栏";
-            dom_refresh.innerText = "隐藏礼物栏", updateRefreshSwitchUI(false), refresh_Video_removeStyle();
-        } else {
-            if (dom_toolbar.style.visibility = "hidden", "function" === typeof ExPanel_onGiftBarHide) ExPanel_onGiftBarHide();
-            if (dom_video.style = "bottom:0;z-index:25", dom_refresh.innerText = "✓ 隐藏礼物栏", 
-            dom_refresh3) dom_refresh3.title = "点击显示礼物栏";
-            if (updateRefreshSwitchUI(true), dom_refresh3) dom_refresh3.style.transition = "opacity .3s ease,transform .3s cubic-bezier(0.175, 0.885, 0.32, 1.275),background-color .3s ease,box-shadow .3s ease", 
-            dom_refresh3.style.opacity = "1", dom_refresh3.style.transform = "scale(1.1)", 
-            dom_refresh3.style.pointerEvents = "auto", dom_refresh3.style.backgroundColor = "rgba(0,0,0,.8)", 
-            dom_refresh3.style.boxShadow = "0 0 15px rgba(255, 102, 0, 0.6)", clearTimeout(timer_timeout), 
-            timer_timeout = setTimeout(() => {
-                dom_refresh3.style.transition = "opacity .15s ease,transform .15s ease,background-color .15s ease,box-shadow .15s ease", 
-                dom_refresh3.style.transform = "scale(1)", dom_refresh3.style.backgroundColor = "rgba(0,0,0,.55)", 
-                dom_refresh3.style.boxShadow = "none", timer_timeout = setTimeout(() => {
-                    hideRefreshVideo3();
-                }, 1500);
-            }, 800);
+        const willHide = !current_video_status;
+        current_video_status = willHide, refresh_Video_pendingRestore = false;
+        const dom_toolbar = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
+        if (dom_toolbar) dom_toolbar.style.visibility = willHide ? "hidden" : "visible";
+        const dom_video = getValidDom([ ".layout-Player-video", ".stream__T55I3" ]);
+        if (dom_video) if (willHide) dom_video.style.setProperty("bottom", "0"), 
+        dom_video.style.setProperty("z-index", "25"); else dom_video.style.removeProperty("bottom"), 
+        dom_video.style.removeProperty("z-index");
+        if (willHide) {
+            if ("function" === typeof ExPanel_onGiftBarHide) ExPanel_onGiftBarHide();
             refresh_Video_setStyle();
+        } else {
+            if ("function" === typeof ExPanel_onGiftBarShow) ExPanel_onGiftBarShow();
+            refresh_Video_removeStyle();
         }
+        refresh_Video_applyUI(willHide);
+        const dom_refresh3 = document.getElementById("refresh-video3");
+        if (willHide && dom_refresh3) dom_refresh3.style.transition = "opacity .3s ease,transform .3s cubic-bezier(0.175, 0.885, 0.32, 1.275),background-color .3s ease,box-shadow .3s ease", 
+        dom_refresh3.style.opacity = "1", dom_refresh3.style.transform = "scale(1.1)", 
+        dom_refresh3.style.pointerEvents = "auto", dom_refresh3.style.backgroundColor = "rgba(0,0,0,.8)", 
+        dom_refresh3.style.boxShadow = "0 0 15px rgba(255, 102, 0, 0.6)", clearTimeout(timer_timeout), 
+        timer_timeout = setTimeout(() => {
+            dom_refresh3.style.transition = "opacity .15s ease,transform .15s ease,background-color .15s ease,box-shadow .15s ease", 
+            dom_refresh3.style.transform = "scale(1)", dom_refresh3.style.backgroundColor = "rgba(0,0,0,.55)", 
+            dom_refresh3.style.boxShadow = "none", timer_timeout = setTimeout(() => {
+                hideRefreshVideo3();
+            }, 1500);
+        }, 800);
         changeToolBarZIndex(), saveData_Refresh(), resizeWindow();
     }
     let refreshVideoBtn = document.getElementById("refresh-video");
@@ -18251,41 +18444,61 @@ function initPkg_Refresh_Video_Func() {
 function updateRefreshSwitchUI(isSimpleMode) {
     let swBg = document.getElementById("ex-refresh-switch");
     let swCircle = document.getElementById("ex-refresh-switch-circle");
-    if (swBg && swCircle) if (isSimpleMode) swBg.style.background = "#f60", swCircle.style.left = "14px"; else swBg.style.background = "rgba(255,255,255,0.3)", 
-    swCircle.style.left = "2px";
+    if (swBg) swBg.style.setProperty("background", isSimpleMode ? "#f60" : "rgba(255,255,255,0.3)", "important");
+    if (swCircle) swCircle.style.setProperty("left", isSimpleMode ? "14px" : "2px", "important");
 }
 
 function refresh_Video_getStatus() {
-    let dom_toolbar = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
-    if (dom_toolbar && "hidden" == dom_toolbar.style.visibility) return true; else return false;
+    return current_video_status;
+}
+
+function refresh_Video_applyUI(isHidden) {
+    const hidden = !!isHidden;
+    const dom_refresh = document.getElementById("refresh-video");
+    if (dom_refresh) dom_refresh.innerText = hidden ? "✓ 隐藏礼物栏" : "隐藏礼物栏";
+    const dom_refresh3 = document.getElementById("refresh-video3");
+    if (dom_refresh3) dom_refresh3.title = hidden ? "点击显示礼物栏" : "点击隐藏礼物栏", dom_refresh3.style.opacity = "0", 
+    dom_refresh3.style.transform = "scale(.9)", dom_refresh3.style.pointerEvents = "none", 
+    dom_refresh3.style.backgroundColor = "rgba(0,0,0,.55)", dom_refresh3.style.boxShadow = "none";
+    updateRefreshSwitchUI(hidden);
 }
 
 function initPkg_Refresh_Video_Set() {
     const saved = Refresh_readSave();
     const cfg = saved.video;
-    if (!cfg || true != cfg.status) return;
-    const dom_toolbar = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
-    const dom_video = getValidDom([ ".layout-Player-video", ".stream__T55I3" ]);
-    const dom_refresh = document.getElementById("refresh-video");
-    const dom_refresh3 = document.getElementById("refresh-video3");
-    const dom_player_toolbar = document.getElementById("js-player-toolbar");
-    const missing = [];
-    if (!dom_toolbar) missing.push(".PlayerToolbar-ContentRow");
-    if (!dom_video) missing.push(".layout-Player-video");
-    if (missing.length && "function" === typeof ExGuard_warn) ExGuard_warn("简洁模式", "「隐藏礼物栏」恢复时缺少节点：" + missing.join(" / ") + "，这几步跳过（样式与状态照常恢复）");
-    if (dom_toolbar) dom_toolbar.style.visibility = "hidden";
-    if (dom_video) dom_video.style = "bottom:0;z-index:25";
-    if (dom_player_toolbar) {
-        dom_player_toolbar.style = Refresh_readFullScreen() ? "z-index:20" : "z-index:30";
+    if (!cfg || true !== cfg.status) return;
+    const applyNonRowDom = function() {
+        const dom_video = getValidDom([ ".layout-Player-video", ".stream__T55I3" ]);
+        if (dom_video) dom_video.style.setProperty("bottom", "0"), dom_video.style.setProperty("z-index", "25");
+        const dom_player_toolbar = document.getElementById("js-player-toolbar");
+        if (!dom_player_toolbar) return;
+        dom_player_toolbar.style.setProperty("z-index", Refresh_readFullScreen() ? "20" : "30");
         const isBeta = !!document.getElementsByClassName("live-next-body")[0];
-        if (isBeta && dom_player_toolbar.parentElement) dom_player_toolbar.parentElement.style = "z-index:20";
+        if (isBeta && dom_player_toolbar.parentElement) dom_player_toolbar.parentElement.style.setProperty("z-index", "20");
+    };
+    const applyRestoreDom = function(dom_toolbar) {
+        if (dom_toolbar) dom_toolbar.style.visibility = "hidden";
+        applyNonRowDom(), refresh_Video_applyUI(true), resizeWindow();
+    };
+    const dom_toolbar = document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
+    if (dom_toolbar) current_video_status = true, refresh_Video_pendingRestore = false, 
+    applyRestoreDom(dom_toolbar); else {
+        if ("function" === typeof ExGuard_warn) ExGuard_warn("简洁模式", "「隐藏礼物栏」恢复时缺少节点：.PlayerToolbar-ContentRow，等待渲染后补应用");
+        if (applyNonRowDom(), current_video_status) refresh_Video_applyUI(true);
+        if (refresh_Video_pendingRestore = true, "function" === typeof ExGuard_pollFor) ExGuard_pollFor(function() {
+            return document.getElementsByClassName("PlayerToolbar-ContentRow")[0];
+        }, function(row) {
+            if (refresh_Video_pendingRestore) refresh_Video_pendingRestore = false, 
+            current_video_status = true;
+            if (current_video_status) applyRestoreDom(row);
+        }, {
+            intervalMs: 500,
+            maxTries: 20,
+            tag: "隐藏礼物栏",
+            quiet: true
+        });
     }
-    if (dom_refresh3) dom_refresh3.style.opacity = "0", dom_refresh3.style.transform = "scale(.9)", 
-    dom_refresh3.style.pointerEvents = "none", dom_refresh3.title = "点击显示礼物栏";
-    if (dom_refresh) dom_refresh.innerText = "✓ 隐藏礼物栏";
-    refresh_Video_setStyle(), resizeWindow(), setTimeout(() => {
-        updateRefreshSwitchUI(true);
-    }, 500);
+    if (refresh_Video_setStyle(), !dom_toolbar) resizeWindow();
 }
 
 function refresh_Video_setStyle() {
@@ -19239,17 +19452,15 @@ let isEnlargeDanmaku = getLocalIsEnlargeDanmaku();
 
 let repeatedDanmakuMap = {};
 
-let repeatedDanmakuUuidMap = {};
-
-let repeatedDanmakuDomMap = {};
-
-let repeatedDanmakuCountMap = {};
+let repeatedDanmakuTouchedNodes = new Set();
 
 let repeatedDanmakuOriginalFontSizeMap = new WeakMap();
 
 let repeatedDanmakuCleanupTimer = null;
 
-let repeatedDanmakuDomHook = null;
+let repeatedDanmakuHookPoll = null;
+
+let repeatedDanmakuWrappedHook = null;
 
 let RemoveRepeatedDanmaku_pollOpts = {
     intervalMs: 1e3,
@@ -19263,127 +19474,259 @@ try {
     ExGuard_warn("屏蔽重复弹幕", "启动时挂载失败，稍后随面板重绘再试", e);
 }
 
-function initPkg_Shield_RemoveRepeatedDanmaku_ScriptHook() {
-    scriptHook({
-        url: "/firstqueue",
-        callback: content => {
-            let newContent = content;
-            return newContent = newContent.replace(`e.display=new e.renderer(e);`, `e.display=new e.renderer(e);e.display.raw.comment=e;`), 
-            newContent;
-        }
-    });
+function initPkg_Shield_RemoveRepeatedDanmaku_ScriptHook() {}
+
+function RemoveRepeatedDanmaku_getWindow() {
+    try {
+        if ("undefined" !== typeof unsafeWindow && unsafeWindow) return unsafeWindow;
+    } catch (e) {}
+    return "undefined" !== typeof window ? window : null;
 }
 
-function RemoveRepeatedDanmaku_getKey(dom) {
-    const c = dom && dom.comment;
-    const d = c && c.data;
-    let text = d && "string" === typeof d.text ? d.text.trim() : "";
-    if (!text) text = dom && dom.textContent ? dom.textContent.trim() : "";
+function RemoveRepeatedDanmaku_addClass(node, name) {
+    if (!node || !name) return;
+    try {
+        if (node.classList && "function" === typeof node.classList.add) return node.classList.add(name), 
+        void 0;
+        if ("string" === typeof node.className) {
+            const parts = node.className.split(/\s+/);
+            if (-1 === parts.indexOf(name)) node.className = (node.className ? node.className + " " : "") + name;
+        }
+    } catch (e) {}
+}
+
+function RemoveRepeatedDanmaku_removeClass(node, name) {
+    if (!node || !name) return;
+    try {
+        if (node.classList && "function" === typeof node.classList.remove) return node.classList.remove(name), 
+        void 0;
+        if ("string" === typeof node.className) {
+            const kept = node.className.split(/\s+/).filter(function(part) {
+                return part && part !== name;
+            });
+            node.className = kept.join(" ");
+        }
+    } catch (e) {}
+}
+
+function RemoveRepeatedDanmaku_isAttached(node) {
+    if (!node) return false;
+    try {
+        if ("boolean" === typeof node.isConnected) return node.isConnected;
+        const doc = node.ownerDocument || document;
+        return !!(doc && doc.documentElement && doc.documentElement.contains(node));
+    } catch (e) {
+        return false;
+    }
+}
+
+function RemoveRepeatedDanmaku_readFontSize(node) {
+    try {
+        if ("undefined" !== typeof window && window.getComputedStyle && node) {
+            const computed = window.getComputedStyle(node);
+            if (computed && computed.fontSize) return computed.fontSize;
+        }
+    } catch (e) {}
+    try {
+        if (node && node.style && node.style.fontSize) return node.style.fontSize;
+    } catch (e) {}
+    return "20px";
+}
+
+function RemoveRepeatedDanmaku_forgetNode(node) {
+    if (!node) return;
+    try {
+        if (RemoveRepeatedDanmaku_removeClass(node, "repeated-danmaku"), RemoveRepeatedDanmaku_removeClass(node, "ex-repeated-host"), 
+        RemoveRepeatedDanmaku_removeClass(node, "danmaku-combo-animation"), "function" === typeof node.removeAttribute) node.removeAttribute("data-repeat-count");
+        if (node.style && repeatedDanmakuOriginalFontSizeMap.has(node)) {
+            const original = repeatedDanmakuOriginalFontSizeMap.get(node);
+            if (original) node.style.fontSize = original; else if ("function" === typeof node.style.removeProperty) node.style.removeProperty("font-size"); else node.style.fontSize = "";
+            repeatedDanmakuOriginalFontSizeMap.delete(node);
+        }
+        if (repeatedDanmakuTouchedNodes && "function" === typeof repeatedDanmakuTouchedNodes.delete) repeatedDanmakuTouchedNodes.delete(node);
+    } catch (e) {}
+}
+
+function RemoveRepeatedDanmaku_clearMarkedNodes() {
+    if (!repeatedDanmakuTouchedNodes) return;
+    if (repeatedDanmakuTouchedNodes.forEach(function(node) {
+        RemoveRepeatedDanmaku_forgetNode(node);
+    }), "function" === typeof repeatedDanmakuTouchedNodes.clear) repeatedDanmakuTouchedNodes.clear();
+}
+
+function RemoveRepeatedDanmaku_getKey(source) {
+    if (!source) return "";
+    let data = null;
+    let raw = null;
+    try {
+        if (source.data && "object" === typeof source.data) data = source.data, 
+        raw = source.display && source.display.raw; else {
+            const attached = source["comment"];
+            if (attached) data = attached.data || null, raw = attached.display && attached.display.raw || source; else raw = source;
+        }
+    } catch (e) {
+        return "";
+    }
+    let text = data && "string" === typeof data.text ? data.text.trim() : "";
+    if (!text) try {
+        if (raw && "string" === typeof raw.textContent) text = raw.textContent.trim(); else if (source && "string" === typeof source.textContent) text = source.textContent.trim();
+    } catch (e) {}
     if (!text) return "";
-    const src = d && d.extraData && d.extraData.exMsSrcRid;
+    const src = data && data.extraData && data.extraData.exMsSrcRid;
     return src ? "r" + src + "|" + text : text;
 }
 
-function removeRepeatedDanmaku() {
-    StyleHook_set("Ex_Style_RemoveRepeatedDanmaku_Count", `
-    /* 弹幕计数显示样式 */
-    [data-repeat-count]::before {
-      content: "x" attr(data-repeat-count);
-      font-weight: bold;
-      display: inline-block;
-      position: absolute;
-      right: -18px;
-      bottom: 0;
-      font-size: 16px;
-      font-family: "Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","微软雅黑",Arial,sans-serif;
-      color: inherit;
+function RemoveRepeatedDanmaku_process(cm) {
+    if (!cm) return;
+    const raw = cm.display && cm.display.raw;
+    if (!raw) return;
+    const key = RemoveRepeatedDanmaku_getKey(cm);
+    if (!key) return;
+    const now = Date.now();
+    let record = repeatedDanmakuMap[key];
+    if (record && (!record.raw || !RemoveRepeatedDanmaku_isAttached(record.raw))) {
+        if (record.raw && record.raw !== raw) RemoveRepeatedDanmaku_forgetNode(record.raw);
+        delete repeatedDanmakuMap[key], record = null;
     }
-    
-    /* 计数跳动动画 */
-    @keyframes danmaku-combo-bounce {
-      0% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.5);
-      }
-      100% {
-        transform: scale(1);
-      }
-    }
-    
-    /* 应用动画的类 */
-    .danmaku-combo-animation::before {
-      animation: danmaku-combo-bounce 0.2s ease-out;
-    }
-    `), ExGuard_pollFor(".danmu-fbb2a3", function() {
-        startRepeatedDanmakuCleanupTimer(), repeatedDanmakuDomHook = new DomHook(".danmu-fbb2a3", false, m => {
+    if (record && now <= record.expireAt) {
+        if (raw !== record.raw) RemoveRepeatedDanmaku_addClass(raw, "repeated-danmaku"), 
+        repeatedDanmakuTouchedNodes.add(raw);
+        const firstRaw = record.raw;
+        if (record.count = (Number(record.count) || 1) + 1, RemoveRepeatedDanmaku_addClass(firstRaw, "ex-repeated-host"), 
+        repeatedDanmakuTouchedNodes.add(firstRaw), "function" === typeof firstRaw.setAttribute) firstRaw.setAttribute("data-repeat-count", String(record.count));
+        if (isEnlargeDanmaku) {
+            if (!repeatedDanmakuOriginalFontSizeMap.has(firstRaw)) repeatedDanmakuOriginalFontSizeMap.set(firstRaw, firstRaw.style ? firstRaw.style.fontSize || "" : "");
+            const baseFontSize = parseFloat(record.origFontSize) || 20;
+            const newFontSize = Math.min(baseFontSize + 2 * (record.count - 1), 40);
+            if (firstRaw.style) firstRaw.style.fontSize = newFontSize + "px";
+            RemoveRepeatedDanmaku_removeClass(firstRaw, "danmaku-combo-animation");
             try {
-                if (!m || m.length <= 0) return;
-                if (!isRemoveRepeatedDanmaku) return;
-                if (m[0].addedNodes.length <= 0 && m[0].removedNodes.length > 0) {
-                    const removedDom = m[0].removedNodes[0];
-                    const removedComment = removedDom && removedDom.comment;
-                    if (!removedComment) return;
-                    const uuid = removedComment.uuid;
-                    const endTime = removedComment.startTime + removedComment.duration;
-                    const now = Date.now();
-                    if (now > endTime) return;
-                    repeatedDanmakuUuidMap[uuid] = now + 1e3 * repeatedDanmakuSeconds;
-                    const danmakuText = RemoveRepeatedDanmaku_getKey(removedDom);
-                    if (danmakuText && repeatedDanmakuDomMap[danmakuText] === removedDom) delete repeatedDanmakuDomMap[danmakuText], 
-                    delete repeatedDanmakuCountMap[danmakuText], delete repeatedDanmakuMap[danmakuText];
-                    return;
-                }
-                if (m[0].addedNodes.length <= 0) return;
-                const dom = m[0].addedNodes[0];
-                if (!dom || !dom.comment) return;
-                const now = Date.now();
-                const uuid = dom.comment.uuid;
-                const uuidExpireTime = repeatedDanmakuUuidMap[uuid];
-                if (uuidExpireTime && now <= uuidExpireTime) return;
-                const danmakuText = RemoveRepeatedDanmaku_getKey(dom);
-                if (!danmakuText || 0 === danmakuText.length) return;
-                const expireTime = repeatedDanmakuMap[danmakuText];
-                if (expireTime && now <= expireTime) {
-                    if (dom.className += " repeated-danmaku", repeatedDanmakuCountMap[danmakuText] = (repeatedDanmakuCountMap[danmakuText] || 1) + 1, 
-                    isEnlargeDanmaku) {
-                        const firstDom = repeatedDanmakuDomMap[danmakuText];
-                        if (firstDom && firstDom.parentNode) requestAnimationFrame(() => {
-                            if (!firstDom.parentNode) return;
-                            if (!repeatedDanmakuOriginalFontSizeMap.has(firstDom)) {
-                                const computedStyle = window.getComputedStyle(firstDom);
-                                repeatedDanmakuOriginalFontSizeMap.set(firstDom, computedStyle.fontSize);
-                            }
-                            const originalFontSize = repeatedDanmakuOriginalFontSizeMap.get(firstDom);
-                            const baseFontSize = parseFloat(originalFontSize) || 20;
-                            const repeatCount = repeatedDanmakuCountMap[danmakuText];
-                            const newFontSize = Math.min(baseFontSize + 2 * (repeatCount - 1), 40);
-                            firstDom.style.fontSize = newFontSize + "px", firstDom.setAttribute("data-repeat-count", repeatCount), 
-                            firstDom.classList.remove("danmaku-combo-animation"), 
-                            requestAnimationFrame(() => {
-                                if (!firstDom.parentNode) return;
-                                firstDom.classList.add("danmaku-combo-animation");
-                            });
-                        }); else if (!firstDom || !firstDom.parentNode) delete repeatedDanmakuDomMap[danmakuText], 
-                        delete repeatedDanmakuCountMap[danmakuText];
-                    }
-                } else repeatedDanmakuMap[danmakuText] = now + 1e3 * repeatedDanmakuSeconds, 
-                repeatedDanmakuDomMap[danmakuText] = dom, repeatedDanmakuCountMap[danmakuText] = 1;
-            } catch (e) {
-                ExGuard_warn("屏蔽重复弹幕", "处理弹幕节点失败（多半是页面结构变化），跳过这一条", e);
-            }
-        });
-    }, Object.assign({
-        tag: "屏蔽重复弹幕"
-    }, RemoveRepeatedDanmaku_pollOpts));
+                void firstRaw.offsetWidth;
+            } catch (e) {}
+            RemoveRepeatedDanmaku_addClass(firstRaw, "danmaku-combo-animation");
+        }
+        return;
+    }
+    if (record) {
+        if (record.raw && record.raw !== raw) RemoveRepeatedDanmaku_forgetNode(record.raw);
+        delete repeatedDanmakuMap[key];
+    }
+    if (RemoveRepeatedDanmaku_removeClass(raw, "repeated-danmaku"), RemoveRepeatedDanmaku_removeClass(raw, "danmaku-combo-animation"), 
+    RemoveRepeatedDanmaku_addClass(raw, "ex-repeated-host"), repeatedDanmakuTouchedNodes.add(raw), 
+    raw.style && !repeatedDanmakuOriginalFontSizeMap.has(raw)) repeatedDanmakuOriginalFontSizeMap.set(raw, raw.style.fontSize || "");
+    repeatedDanmakuMap[key] = {
+        expireAt: now + 1e3 * repeatedDanmakuSeconds,
+        raw: raw,
+        count: 1,
+        origFontSize: RemoveRepeatedDanmaku_readFontSize(raw)
+    };
+}
+
+function RemoveRepeatedDanmaku_onRendered(cm) {
+    try {
+        if (!isRemoveRepeatedDanmaku) return;
+        RemoveRepeatedDanmaku_process(cm);
+    } catch (e) {
+        ExGuard_warn("屏蔽重复弹幕", "处理弹幕失败（已跳过这一条，不影响原生渲染）", e);
+    }
+}
+
+function RemoveRepeatedDanmaku_installHookWrapper() {
+    const W = RemoveRepeatedDanmaku_getWindow();
+    if (!W) return false;
+    let current;
+    try {
+        current = W.__onDouyuExDanmakuRendered;
+    } catch (e) {
+        return false;
+    }
+    if ("function" !== typeof current) return false;
+    if (true === current.__exRepeatedDanmakuHook) return repeatedDanmakuWrappedHook = current, 
+    true;
+    const previous = current;
+    const wrapper = function(cm) {
+        let result;
+        try {
+            result = previous.apply(this, arguments);
+        } catch (e) {
+            ExGuard_warn("屏蔽重复弹幕", "原页面渲染钩子抛错（已吞掉，不影响原生弹幕）", e);
+        }
+        try {
+            RemoveRepeatedDanmaku_onRendered(cm);
+        } catch (e) {
+            ExGuard_warn("屏蔽重复弹幕", "渲染订阅回调异常（已吞掉）", e);
+        }
+        return result;
+    };
+    wrapper.__exRepeatedDanmakuHook = true;
+    try {
+        W.__onDouyuExDanmakuRendered = wrapper;
+    } catch (e) {
+        return ExGuard_warn("屏蔽重复弹幕", "挂载页面渲染钩子订阅失败", e), false;
+    }
+    return repeatedDanmakuWrappedHook = wrapper, true;
+}
+
+function RemoveRepeatedDanmaku_cancelHookPoll() {
+    if (repeatedDanmakuHookPoll && "function" === typeof repeatedDanmakuHookPoll.cancel) repeatedDanmakuHookPoll.cancel();
+    repeatedDanmakuHookPoll = null;
+}
+
+function RemoveRepeatedDanmaku_ensureHookSubscription() {
+    if (!isRemoveRepeatedDanmaku) return false;
+    if (RemoveRepeatedDanmaku_installHookWrapper()) return RemoveRepeatedDanmaku_cancelHookPoll(), 
+    true;
+    if (repeatedDanmakuHookPoll && repeatedDanmakuHookPoll.done) repeatedDanmakuHookPoll = null;
+    if (!repeatedDanmakuHookPoll) {
+        const pollOpts = Object.assign({
+            tag: "屏蔽重复弹幕"
+        }, RemoveRepeatedDanmaku_pollOpts);
+        repeatedDanmakuHookPoll = ExGuard_pollFor(function() {
+            const W = RemoveRepeatedDanmaku_getWindow();
+            return W && "function" === typeof W.__onDouyuExDanmakuRendered ? W.__onDouyuExDanmakuRendered : null;
+        }, function() {
+            if (repeatedDanmakuHookPoll = null, !isRemoveRepeatedDanmaku) return;
+            RemoveRepeatedDanmaku_installHookWrapper();
+        }, pollOpts);
+    }
+    return false;
+}
+
+function removeRepeatedDanmaku() {
+    if (!isRemoveRepeatedDanmaku) return;
+    startRepeatedDanmakuCleanupTimer(), RemoveRepeatedDanmaku_ensureHookSubscription();
+}
+
+function RemoveRepeatedDanmaku_applyWindow() {
+    let seconds = parseInt(repeatedDanmakuSeconds, 10);
+    if (isNaN(seconds) || seconds < 1) seconds = 5;
+    if (seconds > 300) seconds = 300;
+    if (repeatedDanmakuSeconds = seconds, !isRemoveRepeatedDanmaku) return;
+    const now = Date.now();
+    const keys = Object.keys(repeatedDanmakuMap);
+    for (let i = 0; i < keys.length; i++) {
+        const record = repeatedDanmakuMap[keys[i]];
+        if (record) record.expireAt = now + 1e3 * seconds;
+    }
+    startRepeatedDanmakuCleanupTimer(), RemoveRepeatedDanmaku_ensureHookSubscription();
+}
+
+function stopRemoveRepeatedDanmaku() {
+    isRemoveRepeatedDanmaku = false, RemoveRepeatedDanmaku_cancelHookPoll(), stopRepeatedDanmakuCleanupTimer(), 
+    RemoveRepeatedDanmaku_clearMarkedNodes();
 }
 
 function cleanupExpiredRepeatedDanmaku() {
     const now = Date.now();
-    for (var [ key, expireTime ] of Object.entries(repeatedDanmakuMap)) if (expireTime <= now) delete repeatedDanmakuMap[key], 
-    delete repeatedDanmakuDomMap[key], delete repeatedDanmakuCountMap[key];
-    for (const [ uuid, expireTime ] of Object.entries(repeatedDanmakuUuidMap)) if (expireTime <= now) delete repeatedDanmakuUuidMap[uuid];
+    const keys = Object.keys(repeatedDanmakuMap);
+    for (let i = 0; i < keys.length; i++) {
+        const key = keys[i];
+        const record = repeatedDanmakuMap[key];
+        if (!record || record.expireAt <= now) delete repeatedDanmakuMap[key];
+    }
+    if (repeatedDanmakuTouchedNodes && "function" === typeof repeatedDanmakuTouchedNodes.forEach) repeatedDanmakuTouchedNodes.forEach(function(node) {
+        if (!RemoveRepeatedDanmaku_isAttached(node)) repeatedDanmakuTouchedNodes.delete(node);
+    });
 }
 
 function startRepeatedDanmakuCleanupTimer() {
@@ -19394,8 +19737,7 @@ function startRepeatedDanmakuCleanupTimer() {
 function stopRepeatedDanmakuCleanupTimer() {
     if (repeatedDanmakuCleanupTimer) clearInterval(repeatedDanmakuCleanupTimer), 
     repeatedDanmakuCleanupTimer = null;
-    repeatedDanmakuMap = {}, repeatedDanmakuUuidMap = {}, repeatedDanmakuDomMap = {}, 
-    repeatedDanmakuCountMap = {};
+    repeatedDanmakuMap = {};
 }
 
 function saveRemoveRepeatedDanmaku() {
@@ -20807,7 +21149,7 @@ function TitleTime_boot() {
     true;
 }
 
-var curVersion = "undefined" !== typeof GM_info && GM_info.script && GM_info.script.version ? GM_info.script.version : "2026.11.14.01";
+var curVersion = "undefined" !== typeof GM_info && GM_info.script && GM_info.script.version ? GM_info.script.version : "2026.12.19.01";
 
 var isNeedUpdate = false;
 
@@ -21122,6 +21464,11 @@ function formatUpdateLogItem(text) {
 const EX_UPDATE_LOG_SECTIONS = [ "新增功能", "改进与修复", "其它" ];
 
 const EX_UPDATE_LOG = {
+    "2026.12.19.01": {
+        "新增功能": [ "【弹幕发送失败提示】网页全屏 / 全屏下弹幕发送失败时，不再只能盯着看不见的聊天区：播放器画面上方会弹出一条 4 秒提示（最多显示弹幕前 20 字，鼠标悬停可看判定依据），同一条弹幕 3 秒内不会重复弹；迟到回执确认发出后会同步撤掉提示与聊天区失败标记。" ],
+        "改进与修复": [ "【隐藏礼物栏】修掉开启后网页全屏 / 全屏下底部进度条无法自动隐藏、控制条位置被顶起的问题：不再整串覆盖控制条 style，也不再写死 bottom: 0，只调整隐藏礼物栏真正需要的属性，底部进度条与控制条保持斗鱼原生显隐；切房或工具条重绘后会按当前开关恢复隐藏，关闭后恢复原样。", "【屏蔽重复弹幕】重写重复弹幕屏蔽与放大：不再依赖替换斗鱼脚本字符串，改为跟随真实弹幕渲染事件，屏蔽与放大不再失效；重复弹幕隐藏，首条放大并显示 ×N 计数，首条离屏后重新计数，修改判定秒数即时生效，关闭开关时还原被改动过的弹幕。" ],
+        "其它": [ "【测试】新增「隐藏礼物栏」回归 5 组与「屏蔽重复弹幕」回归 9 组，补充网页全屏 / 原生全屏失败提示用例；npm test 35 条链全部通过。", "【真机】本轮三项修复均在真实斗鱼直播间用 ego 浏览器验证：隐藏礼物栏开关与网页全屏进度条、重复弹幕隐藏与 ×2 放大、网页全屏失败浮层显示与自愈；原生全屏分支由单元测试覆盖。", "【构建】DouyuEx_RL.user.js 与 dist 产物随版本同步重建。" ]
+    },
     "2026.11.14.01": {
         "新增功能": [ "【ScriptCat】新增 ScriptCat 安装渠道与版本源：检查更新会并发探测 Greasy Fork、ScriptCat、GitHub 与 jsDelivr 并取最大值；从 ScriptCat 安装的用户会直接回到 ScriptCat 更新页。", "【更新入口】「前往更新」按安装来源自动跳转：ScriptCat 装的开 ScriptCat，Greasy Fork 装的开 Greasy Fork；来源信息缺失时默认 ScriptCat。" ],
         "改进与修复": [ "【构建】所有用户脚本产物统一改为未压缩可读版本（保留空白与变量名），不再交付压缩代码，符合 Greasy Fork 与 ScriptCat 的公开脚本规则；体积约 1.16 MiB，仍在 2 MB 限制内。" ],

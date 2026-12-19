@@ -42,14 +42,13 @@ function initPkg_ExpandTool_Shield() {
       secEl.value = value;
       if (typeof repeatedDanmakuSeconds !== "undefined") repeatedDanmakuSeconds = value;
       if (typeof setLocalRepeatedDanmakuSeconds === "function") setLocalRepeatedDanmakuSeconds(value);
-      // 已开启时按新窗口重启一次
+      // 已开启时按新窗口重新应用
       if (typeof isRemoveRepeatedDanmaku !== "undefined" && isRemoveRepeatedDanmaku) {
-        if (typeof repeatedDanmakuDomHook !== "undefined" && repeatedDanmakuDomHook) {
-          repeatedDanmakuDomHook.closeHook();
-          repeatedDanmakuDomHook = null;
+        if (typeof RemoveRepeatedDanmaku_applyWindow === "function") {
+          RemoveRepeatedDanmaku_applyWindow();
+        } else if (typeof removeRepeatedDanmaku === "function") {
+          removeRepeatedDanmaku();
         }
-        if (typeof stopRepeatedDanmakuCleanupTimer === "function") stopRepeatedDanmakuCleanupTimer();
-        if (typeof removeRepeatedDanmaku === "function") removeRepeatedDanmaku();
       }
     });
   }
@@ -69,17 +68,19 @@ function initPkg_ExpandTool_Shield() {
       if (isRemoveRepeatedDanmaku) {
         if (typeof removeRepeatedDanmaku === "function") removeRepeatedDanmaku();
       } else {
-        if (typeof repeatedDanmakuDomHook !== "undefined" && repeatedDanmakuDomHook) {
-          repeatedDanmakuDomHook.closeHook();
-          repeatedDanmakuDomHook = null;
-        }
-        if (typeof stopRepeatedDanmakuCleanupTimer === "function") stopRepeatedDanmakuCleanupTimer();
-        if (typeof StyleHook_remove === "function") {
-          StyleHook_remove("Ex_Style_RemoveRepeatedDanmaku");
-          StyleHook_remove("Ex_Style_RemoveRepeatedDanmaku_Count");
+        if (typeof stopRemoveRepeatedDanmaku === "function") {
+          stopRemoveRepeatedDanmaku();
+        } else if (typeof stopRepeatedDanmakuCleanupTimer === "function") {
+          stopRepeatedDanmakuCleanupTimer();
         }
       }
       if (typeof saveRemoveRepeatedDanmaku === "function") saveRemoveRepeatedDanmaku();
     });
+  }
+
+  // 页面渲染钩子可能晚于本包初始化：这里幂等补一次订阅
+  if (typeof isRemoveRepeatedDanmaku !== "undefined" && isRemoveRepeatedDanmaku &&
+    typeof removeRepeatedDanmaku === "function") {
+    removeRepeatedDanmaku();
   }
 }
